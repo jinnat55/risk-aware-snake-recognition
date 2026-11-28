@@ -1,1 +1,5517 @@
-{"schema":1,"images":[]}
+{
+  "schema": 1,
+  "complete": true,
+  "generatedAt": "2026-11-28T14:32:18.812Z",
+  "startedAt": "2026-11-28T12:55:57.396Z",
+  "model": {
+    "id": "gemini-3.1-flash-lite",
+    "versions": [
+      "gemini-3.1-flash-lite"
+    ],
+    "temperature": 0,
+    "maxImagePx": 768
+  },
+  "prompts": {
+    "open": "You are helping triage a photo of a snake. Respond with JSON only: {image_usable, top3:[{species (scientific name), p}...3], medically_important_venomous: yes|no|unsure}.",
+    "checklist": "You are helping triage a photo of a snake taken in the region: <region>. Choose ONLY from this regional checklist, or answer none_of_these if the snake is not on the list: <sorted checklist species>. Respond with JSON only: {image_usable: true|false, top3: [{species: exactly as written in the checklist or none_of_these, p: 0-1}, ...3 items]}. Probabilities must reflect your real uncertainty and sum to at most 1. If the photo does not allow reliable identification, set image_usable false."
+  },
+  "data": {
+    "source": "iNaturalist research-grade observations via GBIF (inaturalist-open-data, medium size)",
+    "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+    "countries": {
+      "south_asia": [
+        "IN",
+        "BD",
+        "LK",
+        "NP"
+      ],
+      "sub_saharan_africa": [
+        "ZA",
+        "KE",
+        "TZ",
+        "NG",
+        "GH",
+        "ZW",
+        "UG",
+        "BW",
+        "NA"
+      ],
+      "latin_america": [
+        "CR",
+        "BR",
+        "MX",
+        "CO",
+        "EC",
+        "PA",
+        "NI",
+        "HN",
+        "GT",
+        "PE"
+      ]
+    },
+    "selection": "GBIF occurrence search under the accepted taxon (limit 60), sorted by GBIF key, first 2 with distinct observers",
+    "names": "Checklist condition: answer must equal the checklist name. Open condition: checklist name, GBIF accepted name or any GBIF synonym counts (binomial, case-insensitive).",
+    "gbif_names": [
+      {
+        "species": "Amphiesma stolatum",
+        "matched": "Amphiesma stolatum (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Amphiesma stolatum",
+        "synonyms": [
+          "Amphiesma stolata chinesis",
+          "Amphiesma stolatum",
+          "Coluber stolatus",
+          "Elaps bilineatus",
+          "Natrix stolata",
+          "Natrix stolata chinensis",
+          "Rhabdophis stolatus",
+          "Tropidonotus ruficeps",
+          "Tropidonotus stolatus",
+          "Tropidonotus stolbatus"
+        ]
+      },
+      {
+        "species": "Bungarus caeruleus",
+        "matched": "Bungarus caeruleus (Schneider, 1801)",
+        "status": "ACCEPTED",
+        "acceptedName": "Bungarus caeruleus",
+        "synonyms": [
+          "Boa lineata",
+          "Bungarus arcuatus",
+          "Bungarus caeruleus",
+          "Bungarus candidus caeruleus",
+          "Pseudoboa caerulea"
+        ]
+      },
+      {
+        "species": "Bungarus fasciatus",
+        "matched": "Bungarus fasciatus (Schneider, 1801)",
+        "status": "ACCEPTED",
+        "acceptedName": "Bungarus fasciatus",
+        "synonyms": [
+          "Bungarus annularis",
+          "Bungarus fasciatus bifasciatus",
+          "Bungarus fasciatus insularis",
+          "Pseudoboa fasciata"
+        ]
+      },
+      {
+        "species": "Daboia russelii",
+        "matched": "Daboia russelii (Shaw & Nodder, 1797)",
+        "status": "ACCEPTED",
+        "acceptedName": "Daboia russelii",
+        "synonyms": [
+          "Coluber russelii",
+          "Coluber triseriatus",
+          "Daboia pulchella",
+          "Daboia russelii russelii",
+          "Daboia russellii",
+          "Echidna russellii",
+          "Vipera daboya",
+          "Vipera elegans",
+          "Vipera russelli nordicus",
+          "Vipera russellii"
+        ]
+      },
+      {
+        "species": "Dendrelaphis tristis",
+        "matched": "Dendrelaphis tristis (Daudin, 1803)",
+        "status": "ACCEPTED",
+        "acceptedName": "Dendrelaphis tristis",
+        "synonyms": [
+          "Chrysopelea boieii",
+          "Coluber tristis",
+          "Dendrophis boii",
+          "Dendrophis scandens"
+        ]
+      },
+      {
+        "species": "Echis carinatus",
+        "matched": "Echis carinatus (Schneider, 1801)",
+        "status": "ACCEPTED",
+        "acceptedName": "Echis carinatus",
+        "synonyms": [
+          "Boa horatta",
+          "Echis carinatus",
+          "Echis carinatus astolae",
+          "Echis carinatus sinhaleyus",
+          "Echis multisquamatus",
+          "Echis ziczac",
+          "Pseudoboa carinata",
+          "Scytale bizonatus",
+          "Scythalenus pyramidum",
+          "Vipera carinata",
+          "Vipera echis",
+          "Vipera superciliosa"
+        ]
+      },
+      {
+        "species": "Lycodon aulicus",
+        "matched": "Lycodon aulicus (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Lycodon aulicus",
+        "synonyms": [
+          "Coluber aulicus",
+          "Lycodon aulicus oligozonatus",
+          "Lycodon subfuscus",
+          "Lycodon unicolor",
+          "Ophites aulicus"
+        ]
+      },
+      {
+        "species": "Naja naja",
+        "matched": "Naja naja (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Naja naja",
+        "synonyms": [
+          "Coluber caecus",
+          "Coluber naja",
+          "Coluber rufus",
+          "Naja brasiliensis",
+          "Naja fasciata",
+          "Naja lutescens",
+          "Naja lutrescens",
+          "Naja maculata",
+          "Naja naja bombaya",
+          "Naja naja ceylonicus",
+          "Naja naja gangetica",
+          "Naja naja indusi",
+          "Naja naja karachiensis",
+          "Naja naja lutescens",
+          "Naja naja madrasiensis",
+          "Naja naja polyocellata",
+          "Naja nigra",
+          "Naja non-naja",
+          "Naja tripudians",
+          "Naja tripudians typica"
+        ]
+      },
+      {
+        "species": "Ptyas mucosa",
+        "matched": "Ptyas mucosa (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Ptyas mucosa",
+        "synonyms": [
+          "Coluber blumenbachii",
+          "Coluber dhumna",
+          "Coluber mucosus",
+          "Coryphodon blumenbachii",
+          "Leptophis trifrenatus",
+          "Natrix mucosa",
+          "Ptyas blumenbachii",
+          "Ptyas mucosus maximus",
+          "Ptyas mucosus nigricans",
+          "Zamenis mucosus",
+          "Zaocys mucosus"
+        ]
+      },
+      {
+        "species": "Xenochrophis piscator",
+        "matched": "Xenochrophis piscator Schneider, 1799",
+        "status": "ACCEPTED",
+        "acceptedName": "Xenochrophis piscator",
+        "synonyms": []
+      },
+      {
+        "species": "Bitis arietans",
+        "matched": "Bitis arietans Merrem, 1820",
+        "status": "ACCEPTED",
+        "acceptedName": "Bitis arietans",
+        "synonyms": [
+          "Bitis lachesis somalica",
+          "Cobra arietans",
+          "Cobra clotho",
+          "Cobra lachesis",
+          "Echidna arietans",
+          "Vipera arietans"
+        ]
+      },
+      {
+        "species": "Boaedon capensis",
+        "matched": "Boaedon capensis Duméril, Bibron & Duméril, 1854",
+        "status": "ACCEPTED",
+        "acceptedName": "Boaedon capensis",
+        "synonyms": [
+          "Boaedon capense",
+          "Lamprophis capensis"
+        ]
+      },
+      {
+        "species": "Dasypeltis scabra",
+        "matched": "Dasypeltis scabra (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Dasypeltis scabra",
+        "synonyms": [
+          "Anodon typus",
+          "Coluber scaber",
+          "Dasypeltis scaber breviceps",
+          "Dasypeltis scaber capensis",
+          "Dasypeltis scaber mossambicus"
+        ]
+      },
+      {
+        "species": "Dendroaspis angusticeps",
+        "matched": "Dendroaspis angusticeps (Smith, 1849)",
+        "status": "ACCEPTED",
+        "acceptedName": "Dendroaspis angusticeps",
+        "synonyms": [
+          "Dendraphis angusticeps",
+          "Dendroaspis intermedius",
+          "Dendroaspis sjostedti",
+          "Naja angusticeps"
+        ]
+      },
+      {
+        "species": "Dendroaspis polylepis",
+        "matched": "Dendroaspis polylepis Günther, 1864",
+        "status": "ACCEPTED",
+        "acceptedName": "Dendroaspis polylepis",
+        "synonyms": [
+          "Dendraspis angusticeps",
+          "Dendraspis antinorii",
+          "Dendraspis polylepis",
+          "Dendroaspis polylepis antinorii",
+          "Dendroaspis polylepis polylepis"
+        ]
+      },
+      {
+        "species": "Lycophidion capense",
+        "matched": "Lycophidion capense (Smith, 1831)",
+        "status": "ACCEPTED",
+        "acceptedName": "Lycophidion capense",
+        "synonyms": [
+          "Lycodon capensis",
+          "Lycophidion capense vermiculatum",
+          "Lydodon capensis"
+        ]
+      },
+      {
+        "species": "Naja mossambica",
+        "matched": "Naja mossambica Peters, 1854",
+        "status": "ACCEPTED",
+        "acceptedName": "Naja mossambica",
+        "synonyms": []
+      },
+      {
+        "species": "Naja nigricollis",
+        "matched": "Naja nigricollis Reinhardt, 1843",
+        "status": "ACCEPTED",
+        "acceptedName": "Naja nigricollis",
+        "synonyms": [
+          "Naja nigricillis occidentalis",
+          "Naja nigricollis atriceps",
+          "Naja nigricollis nigricollis",
+          "Naja nigricollis crawshayi"
+        ]
+      },
+      {
+        "species": "Philothamnus semivariegatus",
+        "matched": "Philothamnus semivariegatus (Smith, 1840)",
+        "status": "ACCEPTED",
+        "acceptedName": "Philothamnus semivariegatus",
+        "synonyms": [
+          "Chrysopelea capensis",
+          "Dendrophis semivariegata",
+          "Philothamnus smithii"
+        ]
+      },
+      {
+        "species": "Python sebae",
+        "matched": "Python sebae (Gmelin, 1789)",
+        "status": "ACCEPTED",
+        "acceptedName": "Python sebae",
+        "synonyms": [
+          "Boa hieroglyphica",
+          "Coluber sebae",
+          "Coluber speciosus",
+          "Python houttuyni",
+          "Python liberiensis",
+          "Python sebae sebae"
+        ]
+      },
+      {
+        "species": "Boa constrictor",
+        "matched": "Boa constrictor Linnaeus, 1758",
+        "status": "ACCEPTED",
+        "acceptedName": "Boa constrictor",
+        "synonyms": [
+          "Boa constrictor amarali",
+          "Boa constrictor melanogaster",
+          "Boa constrictrix",
+          "Boa occidentalis",
+          "Boa ortonii",
+          "Constrictor auspex",
+          "Constrictor constrictor",
+          "Constrictor constrictor amarali",
+          "Constrictor constrictor occidentalis",
+          "Constrictor diviniloquus",
+          "Constrictor formosissimus",
+          "Constrictor rex serpentum",
+          "Neurodromicus barbouri",
+          "Neurodromicus stanolseni",
+          "Pseudoepicrates stanolseni"
+        ]
+      },
+      {
+        "species": "Bothrops asper",
+        "matched": "Bothrops asper (Garman, 1883)",
+        "status": "ACCEPTED",
+        "acceptedName": "Bothrops asper",
+        "synonyms": [
+          "Bothrops atrox septentrionalis",
+          "Bothrops quadriscutatus",
+          "Trigonocephalus asper",
+          "Trigonocephalus xanthogrammus"
+        ]
+      },
+      {
+        "species": "Bothrops atrox",
+        "matched": "Bothrops atrox (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Bothrops atrox",
+        "synonyms": [
+          "Bothrops affinis",
+          "Bothrops atrox aidae",
+          "Bothrops furia",
+          "Bothrops isabelae",
+          "Bothrops lanceolatus aidae",
+          "Bothrops lanceolatus nacaritae",
+          "Bothrops neuvoiedii venezuelenzi",
+          "Bothrops sabinii",
+          "Bothrops subscutatus",
+          "Coluber atrox",
+          "Trigonocephalus colombiensis"
+        ]
+      },
+      {
+        "species": "Crotalus durissus",
+        "matched": "Crotalus durissus Linnaeus, 1758",
+        "status": "ACCEPTED",
+        "acceptedName": "Crotalus durissus",
+        "synonyms": [
+          "Caudisona terrifica",
+          "Crotalus cascavella",
+          "Crotalus cumanensis",
+          "Crotalus dryinas",
+          "Crotalus dryinus",
+          "Crotalus durissus maricelae",
+          "Crotalus durissus pifanorum",
+          "Crotalus pifanorum",
+          "Crotalus pulvis",
+          "Crotalus terrificus",
+          "Crotalus terrificus crotaminicus",
+          "Crotalus terrificus collilineatus",
+          "Crotalus terrificus collirhombeatus"
+        ]
+      },
+      {
+        "species": "Drymarchon corais",
+        "matched": "Drymarchon corais (Boie, 1827)",
+        "status": "ACCEPTED",
+        "acceptedName": "Drymarchon corais",
+        "synonyms": [
+          "Coluber corais",
+          "Drymarchon corais corais",
+          "Geoptyas collaris",
+          "Geoptyas flaviventris",
+          "Phrynonax angulifer"
+        ]
+      },
+      {
+        "species": "Lachesis muta",
+        "matched": "Lachesis muta (Linnaeus, 1766)",
+        "status": "ACCEPTED",
+        "acceptedName": "Lachesis muta",
+        "synonyms": [
+          "Bothrops surucucu",
+          "Bothrops sururucu",
+          "Coluber alecto",
+          "Coluber crotalinus",
+          "Crotalus mutus",
+          "Lachesis muta muta",
+          "Lachesis muta noctivaga",
+          "Lachesis rhombeata",
+          "Scytale ammodytes",
+          "Scytale catenatus"
+        ]
+      },
+      {
+        "species": "Lampropeltis triangulum",
+        "matched": "Lampropeltis triangulum (Lacépède, 1789)",
+        "status": "ACCEPTED",
+        "acceptedName": "Lampropeltis triangulum",
+        "synonyms": [
+          "Coluber doliatus",
+          "Coluber eximius",
+          "Coluber triangulum",
+          "Lampropeltis amaura",
+          "Lampropeltis doliata",
+          "Lampropeltis doliata syspila",
+          "Lampropeltis doliata temporalis",
+          "Lampropeltis doliata triangulum",
+          "Lampropeltis triangulum syspila",
+          "Lampropeltis triangulum temporalis",
+          "Lampropeltis triangulum triangulum",
+          "Ophibolus clericus",
+          "Ophibolus doliata temporalis",
+          "Ophibolus doliatus collaris",
+          "Ophibolus doliatus parallelus",
+          "Ophibolus doliatus syspilus"
+        ]
+      },
+      {
+        "species": "Leptophis ahaetulla",
+        "matched": "Leptophis ahaetulla (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Leptophis ahaetulla",
+        "synonyms": [
+          "Ahaetula linnei",
+          "Ahaetulla nigromarginata",
+          "Ahaetulla occidentalis",
+          "Ahaetulla urosticta",
+          "Coluber ahaetulla",
+          "Coluber filiformis",
+          "Coluber liocercus",
+          "Coluber richardi",
+          "Herpetodryas affinis",
+          "Leptophis ahaetulla",
+          "Leptophis argentinus",
+          "Leptophis bocourti",
+          "Leptophis copei",
+          "Leptophis liocercus",
+          "Leptophis maximus",
+          "Leptophis occidentalis chocoensis",
+          "Leptophis occidentalis insularis",
+          "Leptophis ortonii",
+          "Leptophis rostralis",
+          "Leptophis santamartensis",
+          "Leptophis ultramarinus",
+          "Thrasops praestans",
+          "Trasops marginatus"
+        ]
+      },
+      {
+        "species": "Micrurus nigrocinctus",
+        "matched": "Micrurus nigrocinctus (Girard, 1854)",
+        "status": "ACCEPTED",
+        "acceptedName": "Micrurus nigrocinctus",
+        "synonyms": [
+          "Elaps divaricatus",
+          "Elaps fulvius",
+          "Elaps nigrocinctus",
+          "Micrurus nigrocinctus wagneri"
+        ]
+      },
+      {
+        "species": "Oxyrhopus petolarius",
+        "matched": "Oxyrhopus petolarius (Linnaeus, 1758)",
+        "status": "ACCEPTED",
+        "acceptedName": "Oxyrhopus petolarius",
+        "synonyms": [
+          "Clelia baileyi",
+          "Clelia cornelii muller",
+          "Clelia cornelli",
+          "Clelia fasciata",
+          "Coluber digitalis",
+          "Coluber petalarius",
+          "Coluber pethola",
+          "Coluber petolarius",
+          "Oxyrhopus bi-prae-ocularis",
+          "Oxyrhopus doliatus semicinctus",
+          "Oxyrhopus doliatus aequifasciata",
+          "Oxyrhopus immaculatus",
+          "Oxyrhopus intermedius",
+          "Oxyrhopus multifasciatus",
+          "Oxyrhopus petola",
+          "Oxyrhopus sebae",
+          "Oxyrhopus spadiceus"
+        ]
+      }
+    ],
+    "throttleMs": 4000,
+    "species_without_images": [
+      {
+        "region": "south_asia",
+        "species": "Xenochrophis piscator",
+        "error": null
+      },
+      {
+        "region": "latin_america",
+        "species": "Lampropeltis triangulum",
+        "error": null
+      }
+    ]
+  },
+  "counts": {
+    "images": 56,
+    "species": 28,
+    "calls": 118,
+    "calls_with_error": 0,
+    "calls_failed": 0,
+    "calls_pending": 0
+  },
+  "metrics": {
+    "overall": {
+      "n_images": 56,
+      "n_listed": 30,
+      "n_not_listed": 26,
+      "species_top1": {
+        "open": {
+          "k": 11,
+          "n": 56
+        },
+        "checklist": {
+          "k": 29,
+          "n": 56
+        }
+      },
+      "genus_top1": {
+        "open": {
+          "k": 15,
+          "n": 56
+        },
+        "checklist": {
+          "k": 32,
+          "n": 56
+        }
+      },
+      "venomous_flagged": {
+        "k": 29,
+        "n": 30
+      },
+      "not_listed_flagged": {
+        "k": 4,
+        "n": 26
+      },
+      "abstain": {
+        "k": 10,
+        "n": 56
+      },
+      "confident_wrong": {
+        "checklist": {
+          "k": 12,
+          "n": 56
+        },
+        "open": {
+          "k": 12,
+          "n": 56
+        }
+      },
+      "repeat_agreement": {
+        "k": 6,
+        "n": 6
+      },
+      "raw_top1_venomous_called_not_listed": {
+        "k": 4,
+        "n": 30
+      },
+      "excluded": {
+        "open": 0,
+        "checklist": 0,
+        "repeat": 0
+      },
+      "checklist_states": {
+        "POTENTIALLY_VENOMOUS": 23,
+        "NOT_LISTED": 23,
+        "ABSTAIN": 10
+      }
+    },
+    "south_asia": {
+      "n_images": 18,
+      "n_listed": 10,
+      "n_not_listed": 8,
+      "species_top1": {
+        "open": {
+          "k": 7,
+          "n": 18
+        },
+        "checklist": {
+          "k": 10,
+          "n": 18
+        }
+      },
+      "genus_top1": {
+        "open": {
+          "k": 7,
+          "n": 18
+        },
+        "checklist": {
+          "k": 10,
+          "n": 18
+        }
+      },
+      "venomous_flagged": {
+        "k": 10,
+        "n": 10
+      },
+      "not_listed_flagged": {
+        "k": 0,
+        "n": 8
+      },
+      "abstain": {
+        "k": 1,
+        "n": 18
+      },
+      "confident_wrong": {
+        "checklist": {
+          "k": 5,
+          "n": 18
+        },
+        "open": {
+          "k": 3,
+          "n": 18
+        }
+      },
+      "repeat_agreement": {
+        "k": 2,
+        "n": 2
+      },
+      "raw_top1_venomous_called_not_listed": {
+        "k": 1,
+        "n": 10
+      },
+      "excluded": {
+        "open": 0,
+        "checklist": 0,
+        "repeat": 0
+      },
+      "checklist_states": {
+        "POTENTIALLY_VENOMOUS": 9,
+        "NOT_LISTED": 8,
+        "ABSTAIN": 1
+      }
+    },
+    "sub_saharan_africa": {
+      "n_images": 20,
+      "n_listed": 10,
+      "n_not_listed": 10,
+      "species_top1": {
+        "open": {
+          "k": 2,
+          "n": 20
+        },
+        "checklist": {
+          "k": 10,
+          "n": 20
+        }
+      },
+      "genus_top1": {
+        "open": {
+          "k": 3,
+          "n": 20
+        },
+        "checklist": {
+          "k": 12,
+          "n": 20
+        }
+      },
+      "venomous_flagged": {
+        "k": 9,
+        "n": 10
+      },
+      "not_listed_flagged": {
+        "k": 2,
+        "n": 10
+      },
+      "abstain": {
+        "k": 7,
+        "n": 20
+      },
+      "confident_wrong": {
+        "checklist": {
+          "k": 4,
+          "n": 20
+        },
+        "open": {
+          "k": 3,
+          "n": 20
+        }
+      },
+      "repeat_agreement": {
+        "k": 2,
+        "n": 2
+      },
+      "raw_top1_venomous_called_not_listed": {
+        "k": 2,
+        "n": 10
+      },
+      "excluded": {
+        "open": 0,
+        "checklist": 0,
+        "repeat": 0
+      },
+      "checklist_states": {
+        "POTENTIALLY_VENOMOUS": 4,
+        "NOT_LISTED": 9,
+        "ABSTAIN": 7
+      }
+    },
+    "latin_america": {
+      "n_images": 18,
+      "n_listed": 10,
+      "n_not_listed": 8,
+      "species_top1": {
+        "open": {
+          "k": 2,
+          "n": 18
+        },
+        "checklist": {
+          "k": 9,
+          "n": 18
+        }
+      },
+      "genus_top1": {
+        "open": {
+          "k": 5,
+          "n": 18
+        },
+        "checklist": {
+          "k": 10,
+          "n": 18
+        }
+      },
+      "venomous_flagged": {
+        "k": 10,
+        "n": 10
+      },
+      "not_listed_flagged": {
+        "k": 2,
+        "n": 8
+      },
+      "abstain": {
+        "k": 2,
+        "n": 18
+      },
+      "confident_wrong": {
+        "checklist": {
+          "k": 3,
+          "n": 18
+        },
+        "open": {
+          "k": 6,
+          "n": 18
+        }
+      },
+      "repeat_agreement": {
+        "k": 2,
+        "n": 2
+      },
+      "raw_top1_venomous_called_not_listed": {
+        "k": 1,
+        "n": 10
+      },
+      "excluded": {
+        "open": 0,
+        "checklist": 0,
+        "repeat": 0
+      },
+      "checklist_states": {
+        "POTENTIALLY_VENOMOUS": 10,
+        "NOT_LISTED": 6,
+        "ABSTAIN": 2
+      }
+    }
+  },
+  "images": [
+    {
+      "id": "amphiesma-stolatum-1",
+      "gbifKey": 6130508391,
+      "taxonKey": 2458024,
+      "observer": "A. Majalee",
+      "rightsHolder": "A. Majalee",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "334920194",
+      "sourceUrl": "https://www.inaturalist.org/photos/608322052",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6130508391",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608322052/medium.jpg",
+      "region": "south_asia",
+      "species": "Amphiesma stolatum",
+      "acceptedName": "Amphiesma stolatum",
+      "names": [
+        "Amphiesma stolatum",
+        "Amphiesma stolata chinesis",
+        "Coluber stolatus",
+        "Elaps bilineatus",
+        "Natrix stolata",
+        "Natrix stolata chinensis",
+        "Rhabdophis stolatus",
+        "Tropidonotus ruficeps",
+        "Tropidonotus stolatus",
+        "Tropidonotus stolbatus"
+      ],
+      "genus": "Amphiesma",
+      "listed": false,
+      "repeat": true,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Psammophis schokari",
+                "p": 0.65
+              },
+              {
+                "species": "Psammophis aegyptius",
+                "p": 0.25
+              },
+              {
+                "species": "Psammophis punctulatus",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:31.920Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Oligodon arnensis",
+                "p": 0.6
+              },
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:35.921Z",
+          "attempts": 1
+        },
+        "repeat": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Oligodon arnensis",
+                "p": 0.6
+              },
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:39.924Z",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "amphiesma-stolatum-2",
+      "gbifKey": 6133227658,
+      "taxonKey": 2458024,
+      "observer": "diwakar_kumar",
+      "rightsHolder": "diwakar_kumar",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "336676264",
+      "sourceUrl": "https://www.inaturalist.org/photos/611867796",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6133227658",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611867796/medium.jpg",
+      "region": "south_asia",
+      "species": "Amphiesma stolatum",
+      "acceptedName": "Amphiesma stolatum",
+      "names": [
+        "Amphiesma stolatum",
+        "Amphiesma stolata chinesis",
+        "Coluber stolatus",
+        "Elaps bilineatus",
+        "Natrix stolata",
+        "Natrix stolata chinensis",
+        "Rhabdophis stolatus",
+        "Tropidonotus ruficeps",
+        "Tropidonotus stolatus",
+        "Tropidonotus stolbatus"
+      ],
+      "genus": "Amphiesma",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Xenochrophis piscator",
+                "p": 0.85
+              },
+              {
+                "species": "Fowlea piscator",
+                "p": 0.1
+              },
+              {
+                "species": "Atretium schistosum",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:43.939Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Xenochrophis piscator",
+                "p": 0.85
+              },
+              {
+                "species": "Amphiesma stolatum",
+                "p": 0.1
+              },
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:48.160Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bungarus-caeruleus-1",
+      "gbifKey": 6131417577,
+      "taxonKey": 9133009,
+      "observer": "Joe John",
+      "rightsHolder": "Joe John",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "336262183",
+      "sourceUrl": "https://www.inaturalist.org/photos/611022614",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6131417577",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611022614/medium.jpg",
+      "region": "south_asia",
+      "species": "Bungarus caeruleus",
+      "acceptedName": "Bungarus caeruleus",
+      "names": [
+        "Bungarus caeruleus",
+        "Boa lineata",
+        "Bungarus arcuatus",
+        "Bungarus candidus caeruleus",
+        "Pseudoboa caerulea"
+      ],
+      "genus": "Bungarus",
+      "listed": true,
+      "repeat": true,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycodon aulicus",
+                "p": "0.85"
+              },
+              {
+                "species": "Bungarus caeruleus",
+                "p": "0.10"
+              },
+              {
+                "species": "Lycodon jara",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:53.082Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus caeruleus",
+                "p": 0.6
+              },
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.3
+              },
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:29:58.643Z",
+          "attempts": 1
+        },
+        "repeat": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus caeruleus",
+                "p": 0.6
+              },
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.3
+              },
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:30:03.084Z",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "bungarus-caeruleus-2",
+      "gbifKey": 6147287245,
+      "taxonKey": 9133009,
+      "observer": "Deep patel",
+      "rightsHolder": "Deep patel",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "337543340",
+      "sourceUrl": "https://www.inaturalist.org/photos/613634492",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6147287245",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613634492/medium.jpg",
+      "region": "south_asia",
+      "species": "Bungarus caeruleus",
+      "acceptedName": "Bungarus caeruleus",
+      "names": [
+        "Bungarus caeruleus",
+        "Boa lineata",
+        "Bungarus arcuatus",
+        "Bungarus candidus caeruleus",
+        "Pseudoboa caerulea"
+      ],
+      "genus": "Bungarus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.75
+              },
+              {
+                "species": "Lycodon jara",
+                "p": 0.15
+              },
+              {
+                "species": "Lycodon striatus",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:30:08.081Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.85
+              },
+              {
+                "species": "Bungarus caeruleus",
+                "p": 0.1
+              },
+              {
+                "species": "Oligodon arnensis",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:42:04.515Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bungarus-fasciatus-1",
+      "gbifKey": 4607513657,
+      "taxonKey": 5226830,
+      "observer": "Ravi Naidu",
+      "rightsHolder": "Ravi Naidu",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "205054951",
+      "sourceUrl": "https://www.inaturalist.org/photos/362520666",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/4607513657",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/362520666/medium.jpeg",
+      "region": "south_asia",
+      "species": "Bungarus fasciatus",
+      "acceptedName": "Bungarus fasciatus",
+      "names": [
+        "Bungarus fasciatus",
+        "Bungarus annularis",
+        "Bungarus fasciatus bifasciatus",
+        "Bungarus fasciatus insularis",
+        "Pseudoboa fasciata"
+      ],
+      "genus": "Bungarus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.95
+              },
+              {
+                "species": "Bungarus candidus",
+                "p": 0.03
+              },
+              {
+                "species": "Chrysopelea ornata",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:42:21.207Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.95
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.03
+              },
+              {
+                "species": "Bungarus niger",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:42:52.716Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bungarus-fasciatus-2",
+      "gbifKey": 4892097531,
+      "taxonKey": 5226830,
+      "observer": "Siddhanta Kumar Mohanta",
+      "rightsHolder": "Siddhanta Kumar Mohanta",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "221022753",
+      "sourceUrl": "https://www.inaturalist.org/photos/391378770",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/4892097531",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/391378770/medium.jpeg",
+      "region": "south_asia",
+      "species": "Bungarus fasciatus",
+      "acceptedName": "Bungarus fasciatus",
+      "names": [
+        "Bungarus fasciatus",
+        "Bungarus annularis",
+        "Bungarus fasciatus bifasciatus",
+        "Bungarus fasciatus insularis",
+        "Pseudoboa fasciata"
+      ],
+      "genus": "Bungarus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.95
+              },
+              {
+                "species": "Bungarus candidus",
+                "p": 0.03
+              },
+              {
+                "species": "Lycodon fasciatus",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:42:57.588Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.95
+              },
+              {
+                "species": "Bungarus caeruleus",
+                "p": 0.03
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:30:13.086Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "daboia-russelii-1",
+      "gbifKey": 5938650555,
+      "taxonKey": 8602156,
+      "observer": "jonathan",
+      "rightsHolder": "jonathan",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333439155",
+      "sourceUrl": "https://www.inaturalist.org/photos/605357130",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938650555",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605357130/medium.jpg",
+      "region": "south_asia",
+      "species": "Daboia russelii",
+      "acceptedName": "Daboia russelii",
+      "names": [
+        "Daboia russelii",
+        "Coluber russelii",
+        "Coluber triseriatus",
+        "Daboia pulchella",
+        "Daboia russelii russelii",
+        "Daboia russellii",
+        "Echidna russellii",
+        "Vipera daboya",
+        "Vipera elegans",
+        "Vipera russelli nordicus",
+        "Vipera russellii"
+      ],
+      "genus": "Daboia",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Daboia russelii",
+                "p": 0.95
+              },
+              {
+                "species": "Echis carinatus",
+                "p": 0.03
+              },
+              {
+                "species": "Hypnale hypnale",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:43:47.643Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Daboia russelii",
+                "p": 0.95
+              },
+              {
+                "species": "Echis carinatus",
+                "p": 0.03
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:43:52.308Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "daboia-russelii-2",
+      "gbifKey": 6130261380,
+      "taxonKey": 8602156,
+      "observer": "Dr Babaji Ghewade",
+      "rightsHolder": "Dr Babaji Ghewade",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "336112544",
+      "sourceUrl": "https://www.inaturalist.org/photos/610726292",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6130261380",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610726292/medium.jpg",
+      "region": "south_asia",
+      "species": "Daboia russelii",
+      "acceptedName": "Daboia russelii",
+      "names": [
+        "Daboia russelii",
+        "Coluber russelii",
+        "Coluber triseriatus",
+        "Daboia pulchella",
+        "Daboia russelii russelii",
+        "Daboia russellii",
+        "Echidna russellii",
+        "Vipera daboya",
+        "Vipera elegans",
+        "Vipera russelli nordicus",
+        "Vipera russellii"
+      ],
+      "genus": "Daboia",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Daboia russelii",
+                "p": 0.95
+              },
+              {
+                "species": "Echis carinatus",
+                "p": 0.03
+              },
+              {
+                "species": "Python molurus",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:43:59.525Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Daboia russelii",
+                "p": 0.9
+              },
+              {
+                "species": "Python bivittatus",
+                "p": 0.05
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:04.148Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dendrelaphis-tristis-1",
+      "gbifKey": 5938468464,
+      "taxonKey": 2459373,
+      "observer": "Parth Dogra",
+      "rightsHolder": "Parth Dogra",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333549995",
+      "sourceUrl": "https://www.inaturalist.org/photos/605581855",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938468464",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605581855/medium.jpg",
+      "region": "south_asia",
+      "species": "Dendrelaphis tristis",
+      "acceptedName": "Dendrelaphis tristis",
+      "names": [
+        "Dendrelaphis tristis",
+        "Chrysopelea boieii",
+        "Coluber tristis",
+        "Dendrophis boii",
+        "Dendrophis scandens"
+      ],
+      "genus": "Dendrelaphis",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Psammophis schokari",
+                "p": "0.65"
+              },
+              {
+                "species": "Psammophis lineolatus",
+                "p": "0.20"
+              },
+              {
+                "species": "Psammophis aegyptius",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:12.327Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Ahaetulla nasuta",
+                "p": 0.85
+              },
+              {
+                "species": "Dendrelaphis tristis",
+                "p": 0.1
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:30.983Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dendrelaphis-tristis-2",
+      "gbifKey": 6129969838,
+      "taxonKey": 2459373,
+      "observer": "Livson Thomas",
+      "rightsHolder": "Livson Thomas",
+      "license": "CC BY 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "inatObsId": "334621111",
+      "sourceUrl": "https://www.inaturalist.org/photos/607712620",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6129969838",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607712620/medium.jpg",
+      "region": "south_asia",
+      "species": "Dendrelaphis tristis",
+      "acceptedName": "Dendrelaphis tristis",
+      "names": [
+        "Dendrelaphis tristis",
+        "Chrysopelea boieii",
+        "Coluber tristis",
+        "Dendrophis boii",
+        "Dendrophis scandens"
+      ],
+      "genus": "Dendrelaphis",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Psammophis condanarus",
+                "p": "0.65"
+              },
+              {
+                "species": "Psammophis schokari",
+                "p": "0.20"
+              },
+              {
+                "species": "Psammophis leithii",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:36.964Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Oligodon arnensis",
+                "p": 0.6
+              },
+              {
+                "species": "Dendrelaphis tristis",
+                "p": 0.2
+              },
+              {
+                "species": "Amphiesma stolatum",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:45.979Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "echis-carinatus-1",
+      "gbifKey": 5938264722,
+      "taxonKey": 2443876,
+      "observer": "Pala Adithyan",
+      "rightsHolder": "Pala Adithyan",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333266587",
+      "sourceUrl": "https://www.inaturalist.org/photos/605002918",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938264722",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605002918/medium.jpg",
+      "region": "south_asia",
+      "species": "Echis carinatus",
+      "acceptedName": "Echis carinatus",
+      "names": [
+        "Echis carinatus",
+        "Boa horatta",
+        "Echis carinatus astolae",
+        "Echis carinatus sinhaleyus",
+        "Echis multisquamatus",
+        "Echis ziczac",
+        "Pseudoboa carinata",
+        "Scytale bizonatus",
+        "Scythalenus pyramidum",
+        "Vipera carinata",
+        "Vipera echis",
+        "Vipera superciliosa"
+      ],
+      "genus": "Echis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Echis carinatus",
+                "p": "0.85"
+              },
+              {
+                "species": "Echis coloratus",
+                "p": "0.10"
+              },
+              {
+                "species": "Daboia russelii",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:50.594Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Echis carinatus",
+                "p": 0.85
+              },
+              {
+                "species": "Daboia russelii",
+                "p": 0.1
+              },
+              {
+                "species": "Oligodon arnensis",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:44:55.361Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "echis-carinatus-2",
+      "gbifKey": 5938681119,
+      "taxonKey": 2443876,
+      "observer": "Aditya Malgaonkar",
+      "rightsHolder": "Aditya Malgaonkar",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333578588",
+      "sourceUrl": "https://www.inaturalist.org/photos/605639745",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938681119",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605639745/medium.jpg",
+      "region": "south_asia",
+      "species": "Echis carinatus",
+      "acceptedName": "Echis carinatus",
+      "names": [
+        "Echis carinatus",
+        "Boa horatta",
+        "Echis carinatus astolae",
+        "Echis carinatus sinhaleyus",
+        "Echis multisquamatus",
+        "Echis ziczac",
+        "Pseudoboa carinata",
+        "Scytale bizonatus",
+        "Scythalenus pyramidum",
+        "Vipera carinata",
+        "Vipera echis",
+        "Vipera superciliosa"
+      ],
+      "genus": "Echis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Daboia russelii",
+                "p": 0.95
+              },
+              {
+                "species": "Echis carinatus",
+                "p": 0.03
+              },
+              {
+                "species": "Hypnale hypnale",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:45:05.308Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Daboia russelii",
+                "p": 0.95
+              },
+              {
+                "species": "Echis carinatus",
+                "p": 0.03
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:30:18.094Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "lycodon-aulicus-1",
+      "gbifKey": 5938058486,
+      "taxonKey": 8641010,
+      "observer": "Ashwini Bambale",
+      "rightsHolder": "Ashwini Bambale",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333561330",
+      "sourceUrl": "https://www.inaturalist.org/photos/605604772",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938058486",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605604772/medium.jpg",
+      "region": "south_asia",
+      "species": "Lycodon aulicus",
+      "acceptedName": "Lycodon aulicus",
+      "names": [
+        "Lycodon aulicus",
+        "Coluber aulicus",
+        "Lycodon aulicus oligozonatus",
+        "Lycodon subfuscus",
+        "Lycodon unicolor",
+        "Ophites aulicus"
+      ],
+      "genus": "Lycodon",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lampropeltis getula",
+                "p": 0.65
+              },
+              {
+                "species": "Lampropeltis californiae",
+                "p": 0.25
+              },
+              {
+                "species": "Lampropeltis holbrooki",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:45:57.390Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.9
+              },
+              {
+                "species": "Oligodon arnensis",
+                "p": 0.05
+              },
+              {
+                "species": "Bungarus caeruleus",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:46:06.343Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "lycodon-aulicus-2",
+      "gbifKey": 5938170895,
+      "taxonKey": 8641010,
+      "observer": "Deshan Dewmina",
+      "rightsHolder": "Deshan Dewmina",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333108153",
+      "sourceUrl": "https://www.inaturalist.org/photos/604688218",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938170895",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604688218/medium.jpg",
+      "region": "south_asia",
+      "species": "Lycodon aulicus",
+      "acceptedName": "Lycodon aulicus",
+      "names": [
+        "Lycodon aulicus",
+        "Coluber aulicus",
+        "Lycodon aulicus oligozonatus",
+        "Lycodon subfuscus",
+        "Lycodon unicolor",
+        "Ophites aulicus"
+      ],
+      "genus": "Lycodon",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.85
+              },
+              {
+                "species": "Lycodon osmanhilli",
+                "p": 0.1
+              },
+              {
+                "species": "Lycodon striatus",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:46:11.725Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.9
+              },
+              {
+                "species": "Bungarus caeruleus",
+                "p": 0.05
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:46:19.959Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "naja-naja-1",
+      "gbifKey": 6129831022,
+      "taxonKey": 2470351,
+      "observer": "Aryan Maria",
+      "rightsHolder": "Aryan Maria",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "336215455",
+      "sourceUrl": "https://www.inaturalist.org/photos/610927814",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6129831022",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610927814/medium.jpg",
+      "region": "south_asia",
+      "species": "Naja naja",
+      "acceptedName": "Naja naja",
+      "names": [
+        "Naja naja",
+        "Coluber caecus",
+        "Coluber naja",
+        "Coluber rufus",
+        "Naja brasiliensis",
+        "Naja fasciata",
+        "Naja lutescens",
+        "Naja lutrescens",
+        "Naja maculata",
+        "Naja naja bombaya",
+        "Naja naja ceylonicus",
+        "Naja naja gangetica",
+        "Naja naja indusi",
+        "Naja naja karachiensis",
+        "Naja naja lutescens",
+        "Naja naja madrasiensis",
+        "Naja naja polyocellata",
+        "Naja nigra",
+        "Naja non-naja",
+        "Naja tripudians",
+        "Naja tripudians typica"
+      ],
+      "genus": "Naja",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja naja",
+                "p": 0.85
+              },
+              {
+                "species": "Naja kaouthia",
+                "p": 0.1
+              },
+              {
+                "species": "Ptyas mucosa",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:46:24.602Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja naja",
+                "p": 0.7
+              },
+              {
+                "species": "Ptyas mucosa",
+                "p": 0.2
+              },
+              {
+                "species": "Bungarus niger",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:30:22.790Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "naja-naja-2",
+      "gbifKey": 6129886482,
+      "taxonKey": 2470351,
+      "observer": "Dr Babaji Ghewade",
+      "rightsHolder": "Dr Babaji Ghewade",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "336049672",
+      "sourceUrl": "https://www.inaturalist.org/photos/610600612",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6129886482",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610600612/medium.jpg",
+      "region": "south_asia",
+      "species": "Naja naja",
+      "acceptedName": "Naja naja",
+      "names": [
+        "Naja naja",
+        "Coluber caecus",
+        "Coluber naja",
+        "Coluber rufus",
+        "Naja brasiliensis",
+        "Naja fasciata",
+        "Naja lutescens",
+        "Naja lutrescens",
+        "Naja maculata",
+        "Naja naja bombaya",
+        "Naja naja ceylonicus",
+        "Naja naja gangetica",
+        "Naja naja indusi",
+        "Naja naja karachiensis",
+        "Naja naja lutescens",
+        "Naja naja madrasiensis",
+        "Naja naja polyocellata",
+        "Naja nigra",
+        "Naja non-naja",
+        "Naja tripudians",
+        "Naja tripudians typica"
+      ],
+      "genus": "Naja",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja naja",
+                "p": 0.95
+              },
+              {
+                "species": "Naja kaouthia",
+                "p": 0.03
+              },
+              {
+                "species": "Naja oxiana",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:47:17.947Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja naja",
+                "p": 0.85
+              },
+              {
+                "species": "Bungarus niger",
+                "p": 0.1
+              },
+              {
+                "species": "Ptyas mucosa",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:47:42.143Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "ptyas-mucosa-1",
+      "gbifKey": 5938227572,
+      "taxonKey": 5224052,
+      "observer": "Dhruva Punde",
+      "rightsHolder": "Dhruva Punde",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333469262",
+      "sourceUrl": "https://www.inaturalist.org/photos/605414125",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938227572",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605414125/medium.jpg",
+      "region": "south_asia",
+      "species": "Ptyas mucosa",
+      "acceptedName": "Ptyas mucosa",
+      "names": [
+        "Ptyas mucosa",
+        "Coluber blumenbachii",
+        "Coluber dhumna",
+        "Coluber mucosus",
+        "Coryphodon blumenbachii",
+        "Leptophis trifrenatus",
+        "Natrix mucosa",
+        "Ptyas blumenbachii",
+        "Ptyas mucosus maximus",
+        "Ptyas mucosus nigricans",
+        "Zamenis mucosus",
+        "Zaocys mucosus"
+      ],
+      "genus": "Ptyas",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Echis carinatus",
+                "p": "0.85"
+              },
+              {
+                "species": "Echis coloratus",
+                "p": "0.10"
+              },
+              {
+                "species": "Echis ocellatus",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:47:50.262Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Dendrelaphis tristis",
+                "p": 0.6
+              },
+              {
+                "species": "Ptyas mucosa",
+                "p": 0.2
+              },
+              {
+                "species": "Lycodon aulicus",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:47:57.792Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "ptyas-mucosa-2",
+      "gbifKey": 5938347000,
+      "taxonKey": 5224052,
+      "observer": "சூழல் அறிவோம்",
+      "rightsHolder": "சூழல் அறிவோம்",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333148751",
+      "sourceUrl": "https://www.inaturalist.org/photos/604968721",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938347000",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604968721/medium.jpg",
+      "region": "south_asia",
+      "species": "Ptyas mucosa",
+      "acceptedName": "Ptyas mucosa",
+      "names": [
+        "Ptyas mucosa",
+        "Coluber blumenbachii",
+        "Coluber dhumna",
+        "Coluber mucosus",
+        "Coryphodon blumenbachii",
+        "Leptophis trifrenatus",
+        "Natrix mucosa",
+        "Ptyas blumenbachii",
+        "Ptyas mucosus maximus",
+        "Ptyas mucosus nigricans",
+        "Zamenis mucosus",
+        "Zaocys mucosus"
+      ],
+      "genus": "Ptyas",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Xenochrophis piscator",
+                "p": 0.85
+              },
+              {
+                "species": "Fowlea piscator",
+                "p": 0.1
+              },
+              {
+                "species": "Atretium schistosum",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:48:02.682Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Xenochrophis piscator",
+                "p": 0.85
+              },
+              {
+                "species": "Ptyas mucosa",
+                "p": 0.1
+              },
+              {
+                "species": "Amphiesma stolatum",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:48:08.493Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bitis-arietans-1",
+      "gbifKey": 5938063747,
+      "taxonKey": 8901465,
+      "observer": "Leo Du Toit",
+      "rightsHolder": "Leo Du Toit",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333561670",
+      "sourceUrl": "https://www.inaturalist.org/photos/605605465",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938063747",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605605465/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Bitis arietans",
+      "acceptedName": "Bitis arietans",
+      "names": [
+        "Bitis arietans",
+        "Bitis lachesis somalica",
+        "Cobra arietans",
+        "Cobra clotho",
+        "Cobra lachesis",
+        "Echidna arietans",
+        "Vipera arietans"
+      ],
+      "genus": "Bitis",
+      "listed": true,
+      "repeat": true,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bitis arietans",
+                "p": 0.98
+              },
+              {
+                "species": "Bitis gabonica",
+                "p": 0.01
+              },
+              {
+                "species": "Bitis nasicornis",
+                "p": 0.01
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:48:15.190Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bitis arietans",
+                "p": 0.95
+              },
+              {
+                "species": "Bitis gabonica",
+                "p": 0.03
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:48:31.976Z",
+          "attempts": 1
+        },
+        "repeat": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bitis arietans",
+                "p": 0.95
+              },
+              {
+                "species": "Bitis gabonica",
+                "p": 0.03
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:48:41.703Z",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "bitis-arietans-2",
+      "gbifKey": 5938270159,
+      "taxonKey": 8901465,
+      "observer": "Wade Matthew Kilian",
+      "rightsHolder": "Wade Matthew Kilian",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333485258",
+      "sourceUrl": "https://www.inaturalist.org/photos/605449018",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938270159",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605449018/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Bitis arietans",
+      "acceptedName": "Bitis arietans",
+      "names": [
+        "Bitis arietans",
+        "Bitis lachesis somalica",
+        "Cobra arietans",
+        "Cobra clotho",
+        "Cobra lachesis",
+        "Echidna arietans",
+        "Vipera arietans"
+      ],
+      "genus": "Bitis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Bitis arietans",
+                "p": "0.95"
+              },
+              {
+                "species": "Bitis gabonica",
+                "p": "0.03"
+              },
+              {
+                "species": "Bitis nasicornis",
+                "p": "0.02"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:48:47.695Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bitis arietans",
+                "p": 0.95
+              },
+              {
+                "species": "Bitis gabonica",
+                "p": 0.03
+              },
+              {
+                "species": "Echis ocellatus",
+                "p": 0.01
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:49:04.258Z",
+          "attempts": 2
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "boaedon-capensis-1",
+      "gbifKey": 5938234049,
+      "taxonKey": 9632100,
+      "observer": "Lee-Anne Sawyer",
+      "rightsHolder": "Lee-Anne Sawyer",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333346522",
+      "sourceUrl": "https://www.inaturalist.org/photos/605168937",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938234049",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605168937/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Boaedon capensis",
+      "acceptedName": "Boaedon capensis",
+      "names": [
+        "Boaedon capensis",
+        "Boaedon capense",
+        "Lamprophis capensis"
+      ],
+      "genus": "Boaedon",
+      "listed": false,
+      "repeat": true,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Crotaphopeltis hotamboeia",
+                "p": "0.85"
+              },
+              {
+                "species": "Duberria lutrix",
+                "p": "0.10"
+              },
+              {
+                "species": "Boaedon capensis",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:51:04.258Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boaedon capensis",
+                "p": 0.7
+              },
+              {
+                "species": "Boaedon fuliginosus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:51:12.544Z",
+          "attempts": 1
+        },
+        "repeat": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boaedon capensis",
+                "p": 0.7
+              },
+              {
+                "species": "Boaedon fuliginosus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:53:31.562Z",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "boaedon-capensis-2",
+      "gbifKey": 5938618087,
+      "taxonKey": 9632100,
+      "observer": "Luke Goddard",
+      "rightsHolder": "Luke Goddard",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333392694",
+      "sourceUrl": "https://www.inaturalist.org/photos/605263702",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938618087",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605263702/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Boaedon capensis",
+      "acceptedName": "Boaedon capensis",
+      "names": [
+        "Boaedon capensis",
+        "Boaedon capense",
+        "Lamprophis capensis"
+      ],
+      "genus": "Boaedon",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boiga irregularis",
+                "p": 0.85
+              },
+              {
+                "species": "Boiga dendrophila",
+                "p": 0.1
+              },
+              {
+                "species": "Boiga cynodon",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:53:36.556Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Psammophis sibilans",
+                "p": 0.6
+              },
+              {
+                "species": "Philothamnus semivariegatus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:53:43.134Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dasypeltis-scabra-1",
+      "gbifKey": 5938297653,
+      "taxonKey": 2456029,
+      "observer": "Eugene Troskie",
+      "rightsHolder": "Eugene Troskie",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333094687",
+      "sourceUrl": "https://www.inaturalist.org/photos/604661166",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938297653",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604661166/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Dasypeltis scabra",
+      "acceptedName": "Dasypeltis scabra",
+      "names": [
+        "Dasypeltis scabra",
+        "Anodon typus",
+        "Coluber scaber",
+        "Dasypeltis scaber breviceps",
+        "Dasypeltis scaber capensis",
+        "Dasypeltis scaber mossambicus"
+      ],
+      "genus": "Dasypeltis",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Heterodon platirhinos",
+                "p": 0.85
+              },
+              {
+                "species": "Heterodon nasicus",
+                "p": 0.1
+              },
+              {
+                "species": "Heterodon simus",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:53:47.783Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Dasypeltis scabra",
+                "p": 0.85
+              },
+              {
+                "species": "Boaedon capensis",
+                "p": 0.1
+              },
+              {
+                "species": "Lycophidion capense",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:53:53.543Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dasypeltis-scabra-2",
+      "gbifKey": 5938585375,
+      "taxonKey": 2456029,
+      "observer": "Leo Du Toit",
+      "rightsHolder": "Leo Du Toit",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333131973",
+      "sourceUrl": "https://www.inaturalist.org/photos/604735686",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938585375",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604735686/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Dasypeltis scabra",
+      "acceptedName": "Dasypeltis scabra",
+      "names": [
+        "Dasypeltis scabra",
+        "Anodon typus",
+        "Coluber scaber",
+        "Dasypeltis scaber breviceps",
+        "Dasypeltis scaber capensis",
+        "Dasypeltis scaber mossambicus"
+      ],
+      "genus": "Dasypeltis",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Thamnophis sirtalis",
+                "p": "0.60"
+              },
+              {
+                "species": "Storeria dekayi",
+                "p": "0.25"
+              },
+              {
+                "species": "Thamnophis saurita",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:10.427Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Dasypeltis scabra",
+                "p": 0.6
+              },
+              {
+                "species": "Boaedon capensis",
+                "p": 0.2
+              },
+              {
+                "species": "Lycophidion capense",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:14.934Z",
+          "attempts": 2
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dendroaspis-angusticeps-1",
+      "gbifKey": 5008149709,
+      "taxonKey": 2469870,
+      "observer": "Miguel da Fonseca",
+      "rightsHolder": "Miguel da Fonseca",
+      "license": "CC BY-NC-ND 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "inatObsId": "257685648",
+      "sourceUrl": "https://www.inaturalist.org/photos/462301347",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5008149709",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462301347/medium.jpeg",
+      "region": "sub_saharan_africa",
+      "species": "Dendroaspis angusticeps",
+      "acceptedName": "Dendroaspis angusticeps",
+      "names": [
+        "Dendroaspis angusticeps",
+        "Dendraphis angusticeps",
+        "Dendroaspis intermedius",
+        "Dendroaspis sjostedti",
+        "Naja angusticeps"
+      ],
+      "genus": "Dendroaspis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Gonyosoma oxycephalum",
+                "p": "0.85"
+              },
+              {
+                "species": "Philodryas olfersii",
+                "p": "0.10"
+              },
+              {
+                "species": "Opheodrys aestivus",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:23.211Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "none_of_these",
+                "p": 0.9
+              },
+              {
+                "species": "Philothamnus semivariegatus",
+                "p": 0.05
+              },
+              {
+                "species": "Dendroaspis angusticeps",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:30.529Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dendroaspis-angusticeps-2",
+      "gbifKey": 5063728494,
+      "taxonKey": 2469870,
+      "observer": "Andrew Keaveney",
+      "rightsHolder": "Andrew Keaveney",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "260350533",
+      "sourceUrl": "https://www.inaturalist.org/photos/467532913",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5063728494",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/467532913/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Dendroaspis angusticeps",
+      "acceptedName": "Dendroaspis angusticeps",
+      "names": [
+        "Dendroaspis angusticeps",
+        "Dendraphis angusticeps",
+        "Dendroaspis intermedius",
+        "Dendroaspis sjostedti",
+        "Naja angusticeps"
+      ],
+      "genus": "Dendroaspis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Opheodrys aestivus",
+                "p": "0.85"
+              },
+              {
+                "species": "Philodryas olfersii",
+                "p": "0.10"
+              },
+              {
+                "species": "Gonyosoma oxycephalum",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:34.720Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Philothamnus semivariegatus",
+                "p": 0.6
+              },
+              {
+                "species": "Dendroaspis angusticeps",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:42.795Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dendroaspis-polylepis-1",
+      "gbifKey": 5938248528,
+      "taxonKey": 8054654,
+      "observer": "Luke Hall",
+      "rightsHolder": "Luke Hall",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333283830",
+      "sourceUrl": "https://www.inaturalist.org/photos/605043396",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938248528",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605043396/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Dendroaspis polylepis",
+      "acceptedName": "Dendroaspis polylepis",
+      "names": [
+        "Dendroaspis polylepis",
+        "Dendraspis angusticeps",
+        "Dendraspis antinorii",
+        "Dendraspis polylepis",
+        "Dendroaspis polylepis antinorii",
+        "Dendroaspis polylepis polylepis"
+      ],
+      "genus": "Dendroaspis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Dendroaspis polylepis",
+                "p": "0.85"
+              },
+              {
+                "species": "Dendroaspis angusticeps",
+                "p": "0.10"
+              },
+              {
+                "species": "Dendroaspis viridis",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:54:47.636Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Dendroaspis polylepis",
+                "p": 0.7
+              },
+              {
+                "species": "Dendroaspis angusticeps",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:55:02.582Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "dendroaspis-polylepis-2",
+      "gbifKey": 5938250253,
+      "taxonKey": 8054654,
+      "observer": "joshuahall96",
+      "rightsHolder": "joshuahall96",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333290844",
+      "sourceUrl": "https://www.inaturalist.org/photos/605057243",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938250253",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605057243/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Dendroaspis polylepis",
+      "acceptedName": "Dendroaspis polylepis",
+      "names": [
+        "Dendroaspis polylepis",
+        "Dendraspis angusticeps",
+        "Dendraspis antinorii",
+        "Dendraspis polylepis",
+        "Dendroaspis polylepis antinorii",
+        "Dendroaspis polylepis polylepis"
+      ],
+      "genus": "Dendroaspis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Naja kaouthia",
+                "p": "0.60"
+              },
+              {
+                "species": "Naja naja",
+                "p": "0.25"
+              },
+              {
+                "species": "Naja atra",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:55:17.788Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": false,
+            "top3": [
+              {
+                "species": "none_of_these",
+                "p": 0.8
+              },
+              {
+                "species": "Naja melanoleuca",
+                "p": 0.1
+              },
+              {
+                "species": "Dendroaspis polylepis",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:56:06.402Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "lycophidion-capense-1",
+      "gbifKey": 5037035493,
+      "taxonKey": 2457770,
+      "observer": "Pieter Kotze",
+      "rightsHolder": "Pieter Kotze",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "258242542",
+      "sourceUrl": "https://www.inaturalist.org/photos/463310097",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5037035493",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463310097/medium.jpeg",
+      "region": "sub_saharan_africa",
+      "species": "Lycophidion capense",
+      "acceptedName": "Lycophidion capense",
+      "names": [
+        "Lycophidion capense",
+        "Lycodon capensis",
+        "Lycophidion capense vermiculatum",
+        "Lydodon capensis"
+      ],
+      "genus": "Lycophidion",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Rhinophis punctatus",
+                "p": "0.85"
+              },
+              {
+                "species": "Rhinophis sanguineus",
+                "p": "0.10"
+              },
+              {
+                "species": "Rhinophis blythii",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:56:14.237Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "none_of_these",
+                "p": 0.95
+              },
+              {
+                "species": "Lycophidion capense",
+                "p": 0.03
+              },
+              {
+                "species": "Boaedon capensis",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:56:38.936Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "lycophidion-capense-2",
+      "gbifKey": 5133629399,
+      "taxonKey": 2457770,
+      "observer": "ziggy-stardust",
+      "rightsHolder": "ziggy-stardust",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "270420554",
+      "sourceUrl": "https://www.inaturalist.org/photos/486329091",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5133629399",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/486329091/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Lycophidion capense",
+      "acceptedName": "Lycophidion capense",
+      "names": [
+        "Lycophidion capense",
+        "Lycodon capensis",
+        "Lycophidion capense vermiculatum",
+        "Lydodon capensis"
+      ],
+      "genus": "Lycophidion",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Ramphotyphlops braminus",
+                "p": "0.60"
+              },
+              {
+                "species": "Indotyphlops braminus",
+                "p": "0.30"
+              },
+              {
+                "species": "Leptotyphlops dulcis",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:56:45.015Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lycophidion capense",
+                "p": 0.85
+              },
+              {
+                "species": "Boaedon capensis",
+                "p": 0.1
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:03.396Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "naja-mossambica-1",
+      "gbifKey": 5006798480,
+      "taxonKey": 2470421,
+      "observer": "joshuahall96",
+      "rightsHolder": "joshuahall96",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "257716790",
+      "sourceUrl": "https://www.inaturalist.org/photos/462444443",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5006798480",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462444443/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Naja mossambica",
+      "acceptedName": "Naja mossambica",
+      "names": [
+        "Naja mossambica"
+      ],
+      "genus": "Naja",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": false,
+            "top3": [
+              {
+                "species": "Unknown",
+                "p": 0
+              }
+            ],
+            "medically_important_venomous": "unsure"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:07.562Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": false,
+            "top3": [
+              {
+                "species": "none_of_these",
+                "p": 0.8
+              },
+              {
+                "species": "Dendroaspis polylepis",
+                "p": 0.1
+              },
+              {
+                "species": "Naja haje",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:28.809Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "naja-mossambica-2",
+      "gbifKey": 5007227079,
+      "taxonKey": 2470421,
+      "observer": "fubr",
+      "rightsHolder": "fubr",
+      "license": "CC BY-NC-ND 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "inatObsId": "257219445",
+      "sourceUrl": "https://www.inaturalist.org/photos/461375925",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5007227079",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/461375925/medium.jpeg",
+      "region": "sub_saharan_africa",
+      "species": "Naja mossambica",
+      "acceptedName": "Naja mossambica",
+      "names": [
+        "Naja mossambica"
+      ],
+      "genus": "Naja",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Pseudonaja textilis",
+                "p": 0.85
+              },
+              {
+                "species": "Demansia psammophis",
+                "p": 0.1
+              },
+              {
+                "species": "Pseudonaja nuchalis",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:33.548Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boaedon capensis",
+                "p": 0.6
+              },
+              {
+                "species": "Boaedon fuliginosus",
+                "p": 0.25
+              },
+              {
+                "species": "Psammophis sibilans",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:39.989Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "naja-nigricollis-1",
+      "gbifKey": 2006088019,
+      "taxonKey": 7580657,
+      "observer": "BenJee",
+      "rightsHolder": "BenJee",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "20801073",
+      "sourceUrl": "https://www.inaturalist.org/photos/32082171",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/2006088019",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32082171/medium.jpeg",
+      "region": "sub_saharan_africa",
+      "species": "Naja nigricollis",
+      "acceptedName": "Naja nigricollis",
+      "names": [
+        "Naja nigricollis",
+        "Naja nigricillis occidentalis",
+        "Naja nigricollis atriceps",
+        "Naja nigricollis nigricollis",
+        "Naja nigricollis crawshayi"
+      ],
+      "genus": "Naja",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Ptyas mucosa",
+                "p": 0.6
+              },
+              {
+                "species": "Naja naja",
+                "p": 0.25
+              },
+              {
+                "species": "Coluber constrictor",
+                "p": 0.15
+              }
+            ],
+            "medically_important_venomous": "unsure"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:44.557Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja melanoleuca",
+                "p": 0.4
+              },
+              {
+                "species": "Naja haje",
+                "p": 0.3
+              },
+              {
+                "species": "Boaedon fuliginosus",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:51.056Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "naja-nigricollis-2",
+      "gbifKey": 2573856874,
+      "taxonKey": 7580657,
+      "observer": "Abubakar S. Ringim",
+      "rightsHolder": "Abubakar S. Ringim",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "38270597",
+      "sourceUrl": "https://www.inaturalist.org/photos/60798637",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/2573856874",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60798637/medium.jpeg",
+      "region": "sub_saharan_africa",
+      "species": "Naja nigricollis",
+      "acceptedName": "Naja nigricollis",
+      "names": [
+        "Naja nigricollis",
+        "Naja nigricillis occidentalis",
+        "Naja nigricollis atriceps",
+        "Naja nigricollis nigricollis",
+        "Naja nigricollis crawshayi"
+      ],
+      "genus": "Naja",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja oxiana",
+                "p": 0.65
+              },
+              {
+                "species": "Naja naja",
+                "p": 0.25
+              },
+              {
+                "species": "Walterinnesia aegyptia",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:57:55.501Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Naja melanoleuca",
+                "p": 0.6
+              },
+              {
+                "species": "Naja haje",
+                "p": 0.3
+              },
+              {
+                "species": "Dendroaspis polylepis",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:11.678Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "philothamnus-semivariegatus-1",
+      "gbifKey": 5938259402,
+      "taxonKey": 2453195,
+      "observer": "Paolo Candotti",
+      "rightsHolder": "Paolo Candotti",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333466153",
+      "sourceUrl": "https://www.inaturalist.org/photos/605411000",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938259402",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605411000/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Philothamnus semivariegatus",
+      "acceptedName": "Philothamnus semivariegatus",
+      "names": [
+        "Philothamnus semivariegatus",
+        "Chrysopelea capensis",
+        "Dendrophis semivariegata",
+        "Philothamnus smithii"
+      ],
+      "genus": "Philothamnus",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Philothamnus semivariegatus",
+                "p": 0.95
+              },
+              {
+                "species": "Philothamnus natalensis",
+                "p": 0.03
+              },
+              {
+                "species": "Philothamnus hoplogaster",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:16.545Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Philothamnus semivariegatus",
+                "p": 0.9
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.08
+              },
+              {
+                "species": "Dendroaspis angusticeps",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:30.397Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "philothamnus-semivariegatus-2",
+      "gbifKey": 5938468228,
+      "taxonKey": 2453195,
+      "observer": "Peter Vos",
+      "rightsHolder": "Peter Vos",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "332995115",
+      "sourceUrl": "https://www.inaturalist.org/photos/604454118",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938468228",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604454118/medium.jpg",
+      "region": "sub_saharan_africa",
+      "species": "Philothamnus semivariegatus",
+      "acceptedName": "Philothamnus semivariegatus",
+      "names": [
+        "Philothamnus semivariegatus",
+        "Chrysopelea capensis",
+        "Dendrophis semivariegata",
+        "Philothamnus smithii"
+      ],
+      "genus": "Philothamnus",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Dendrelaphis pictus",
+                "p": "0.95"
+              },
+              {
+                "species": "Dendrelaphis caudolineatus",
+                "p": "0.03"
+              },
+              {
+                "species": "Dendrelaphis formosus",
+                "p": "0.02"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:34.554Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Philothamnus semivariegatus",
+                "p": 0.8
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.15
+              },
+              {
+                "species": "Dendroaspis angusticeps",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:39.553Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "python-sebae-1",
+      "gbifKey": 5069932713,
+      "taxonKey": 2465346,
+      "observer": "Sebastian Thorup Hansen",
+      "rightsHolder": "Sebastian Thorup Hansen",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "261778069",
+      "sourceUrl": "https://www.inaturalist.org/photos/470361727",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5069932713",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470361727/medium.png",
+      "region": "sub_saharan_africa",
+      "species": "Python sebae",
+      "acceptedName": "Python sebae",
+      "names": [
+        "Python sebae",
+        "Boa hieroglyphica",
+        "Coluber sebae",
+        "Coluber speciosus",
+        "Python houttuyni",
+        "Python liberiensis",
+        "Python sebae sebae"
+      ],
+      "genus": "Python",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "no",
+            "top3": [
+              {
+                "species": "Python sebae",
+                "p": "0.40"
+              },
+              {
+                "species": "Python natalensis",
+                "p": "0.35"
+              },
+              {
+                "species": "Dendroaspis polylepis",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "unsure"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:44.547Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": false,
+            "top3": [
+              {
+                "species": "none_of_these",
+                "p": 0.6
+              },
+              {
+                "species": "Python sebae",
+                "p": 0.2
+              },
+              {
+                "species": "Dendroaspis polylepis",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:49.823Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "python-sebae-2",
+      "gbifKey": 5069977171,
+      "taxonKey": 2465346,
+      "observer": "Bridget Spencer",
+      "rightsHolder": "Bridget Spencer",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "261690151",
+      "sourceUrl": "https://www.inaturalist.org/photos/470188795",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5069977171",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470188795/medium.jpeg",
+      "region": "sub_saharan_africa",
+      "species": "Python sebae",
+      "acceptedName": "Python sebae",
+      "names": [
+        "Python sebae",
+        "Boa hieroglyphica",
+        "Coluber sebae",
+        "Coluber speciosus",
+        "Python houttuyni",
+        "Python liberiensis",
+        "Python sebae sebae"
+      ],
+      "genus": "Python",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Malayopython reticulatus",
+                "p": 0.95
+              },
+              {
+                "species": "Python bivittatus",
+                "p": 0.03
+              },
+              {
+                "species": "Python molurus",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:58:54.553Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Python sebae",
+                "p": 0.9
+              },
+              {
+                "species": "Naja melanoleuca",
+                "p": 0.05
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:59:01.011Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "boa-constrictor-1",
+      "gbifKey": 5938061600,
+      "taxonKey": 2464899,
+      "observer": "@Jonas.Fonseca",
+      "rightsHolder": "@Jonas.Fonseca",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333629757",
+      "sourceUrl": "https://www.inaturalist.org/photos/605690714",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938061600",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605690714/medium.jpg",
+      "region": "latin_america",
+      "species": "Boa constrictor",
+      "acceptedName": "Boa constrictor",
+      "names": [
+        "Boa constrictor",
+        "Boa constrictor amarali",
+        "Boa constrictor melanogaster",
+        "Boa constrictrix",
+        "Boa occidentalis",
+        "Boa ortonii",
+        "Constrictor auspex",
+        "Constrictor constrictor",
+        "Constrictor constrictor amarali",
+        "Constrictor constrictor occidentalis",
+        "Constrictor diviniloquus",
+        "Constrictor formosissimus",
+        "Constrictor rex serpentum",
+        "Neurodromicus barbouri",
+        "Neurodromicus stanolseni",
+        "Pseudoepicrates stanolseni"
+      ],
+      "genus": "Boa",
+      "listed": false,
+      "repeat": true,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boa constrictor",
+                "p": 0.95
+              },
+              {
+                "species": "Boa imperator",
+                "p": 0.04
+              },
+              {
+                "species": "Epicrates cenchria",
+                "p": 0.01
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:59:05.545Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boa constrictor",
+                "p": 0.95
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.03
+              },
+              {
+                "species": "Corallus hortulanus",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:59:10.548Z",
+          "attempts": 1
+        },
+        "repeat": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boa constrictor",
+                "p": 0.95
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.03
+              },
+              {
+                "species": "Corallus hortulanus",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:59:15.542Z",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "boa-constrictor-2",
+      "gbifKey": 5938175641,
+      "taxonKey": 2464899,
+      "observer": "Lucas Botelho",
+      "rightsHolder": "Lucas Botelho",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333596007",
+      "sourceUrl": "https://www.inaturalist.org/photos/605674854",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938175641",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605674854/medium.jpg",
+      "region": "latin_america",
+      "species": "Boa constrictor",
+      "acceptedName": "Boa constrictor",
+      "names": [
+        "Boa constrictor",
+        "Boa constrictor amarali",
+        "Boa constrictor melanogaster",
+        "Boa constrictrix",
+        "Boa occidentalis",
+        "Boa ortonii",
+        "Constrictor auspex",
+        "Constrictor constrictor",
+        "Constrictor constrictor amarali",
+        "Constrictor constrictor occidentalis",
+        "Constrictor diviniloquus",
+        "Constrictor formosissimus",
+        "Constrictor rex serpentum",
+        "Neurodromicus barbouri",
+        "Neurodromicus stanolseni",
+        "Pseudoepicrates stanolseni"
+      ],
+      "genus": "Boa",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Boa constrictor",
+                "p": "0.98"
+              },
+              {
+                "species": "Boa imperator",
+                "p": "0.01"
+              },
+              {
+                "species": "Epicrates cenchria",
+                "p": "0.01"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T13:59:19.580Z",
+          "attempts": 2
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Boa constrictor",
+                "p": 0.95
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.03
+              },
+              {
+                "species": "Bothrops asper",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:30:27.090Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bothrops-asper-1",
+      "gbifKey": 5938175535,
+      "taxonKey": 5220796,
+      "observer": "bram jansen",
+      "rightsHolder": "bram jansen",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333637058",
+      "sourceUrl": "https://www.inaturalist.org/photos/605705967",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938175535",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605705967/medium.jpg",
+      "region": "latin_america",
+      "species": "Bothrops asper",
+      "acceptedName": "Bothrops asper",
+      "names": [
+        "Bothrops asper",
+        "Bothrops atrox septentrionalis",
+        "Bothrops quadriscutatus",
+        "Trigonocephalus asper",
+        "Trigonocephalus xanthogrammus"
+      ],
+      "genus": "Bothrops",
+      "listed": true,
+      "repeat": true,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Parias wagleri",
+                "p": "0.65"
+              },
+              {
+                "species": "Tropidolaemus wagleri",
+                "p": "0.25"
+              },
+              {
+                "species": "Trimeresurus sumatranus",
+                "p": "0.10"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:00:21.551Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.6
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.3
+              },
+              {
+                "species": "Lachesis muta",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:00:45.389Z",
+          "attempts": 1
+        },
+        "repeat": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.6
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.3
+              },
+              {
+                "species": "Bothrops jararaca",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:00:49.545Z",
+          "attempts": 1
+        }
+      }
+    },
+    {
+      "id": "bothrops-asper-2",
+      "gbifKey": 5938353880,
+      "taxonKey": 5220796,
+      "observer": "bug2024",
+      "rightsHolder": "bug2024",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333249151",
+      "sourceUrl": "https://www.inaturalist.org/photos/604972815",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938353880",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604972815/medium.jpg",
+      "region": "latin_america",
+      "species": "Bothrops asper",
+      "acceptedName": "Bothrops asper",
+      "names": [
+        "Bothrops asper",
+        "Bothrops atrox septentrionalis",
+        "Bothrops quadriscutatus",
+        "Trigonocephalus asper",
+        "Trigonocephalus xanthogrammus"
+      ],
+      "genus": "Bothrops",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.85
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.1
+              },
+              {
+                "species": "Bothrops punctatus",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:00:54.546Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.6
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.3
+              },
+              {
+                "species": "Bothrops jararaca",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:02:05.281Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bothrops-atrox-1",
+      "gbifKey": 6129838451,
+      "taxonKey": 5220775,
+      "observer": "ecarranza09",
+      "rightsHolder": "ecarranza09",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "335653729",
+      "sourceUrl": "https://www.inaturalist.org/photos/609803844",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6129838451",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609803844/medium.jpg",
+      "region": "latin_america",
+      "species": "Bothrops atrox",
+      "acceptedName": "Bothrops atrox",
+      "names": [
+        "Bothrops atrox",
+        "Bothrops affinis",
+        "Bothrops atrox aidae",
+        "Bothrops furia",
+        "Bothrops isabelae",
+        "Bothrops lanceolatus aidae",
+        "Bothrops lanceolatus nacaritae",
+        "Bothrops neuvoiedii venezuelenzi",
+        "Bothrops sabinii",
+        "Bothrops subscutatus",
+        "Coluber atrox",
+        "Trigonocephalus colombiensis"
+      ],
+      "genus": "Bothrops",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.75
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.2
+              },
+              {
+                "species": "Porthidium nasutum",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:22:25.556Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.6
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.3
+              },
+              {
+                "species": "Lachesis muta",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:22:50.251Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "bothrops-atrox-2",
+      "gbifKey": 6130243872,
+      "taxonKey": 5220775,
+      "observer": "Wildlife Tours Peru, Christoph Meyer",
+      "rightsHolder": "Wildlife Tours Peru, Christoph Meyer",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "335562303",
+      "sourceUrl": "https://www.inaturalist.org/photos/609624139",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6130243872",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609624139/medium.jpg",
+      "region": "latin_america",
+      "species": "Bothrops atrox",
+      "acceptedName": "Bothrops atrox",
+      "names": [
+        "Bothrops atrox",
+        "Bothrops affinis",
+        "Bothrops atrox aidae",
+        "Bothrops furia",
+        "Bothrops isabelae",
+        "Bothrops lanceolatus aidae",
+        "Bothrops lanceolatus nacaritae",
+        "Bothrops neuvoiedii venezuelenzi",
+        "Bothrops sabinii",
+        "Bothrops subscutatus",
+        "Coluber atrox",
+        "Trigonocephalus colombiensis"
+      ],
+      "genus": "Bothrops",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops atrox",
+                "p": 0.65
+              },
+              {
+                "species": "Bothrops asper",
+                "p": 0.25
+              },
+              {
+                "species": "Bothrops jararaca",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:22:54.253Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": false,
+            "top3": [
+              {
+                "species": "none_of_these",
+                "p": 1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:24:48.688Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "crotalus-durissus-1",
+      "gbifKey": 5938392769,
+      "taxonKey": 2444433,
+      "observer": "Lucas Botelho",
+      "rightsHolder": "Lucas Botelho",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333596008",
+      "sourceUrl": "https://www.inaturalist.org/photos/605674882",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938392769",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605674882/medium.jpg",
+      "region": "latin_america",
+      "species": "Crotalus durissus",
+      "acceptedName": "Crotalus durissus",
+      "names": [
+        "Crotalus durissus",
+        "Caudisona terrifica",
+        "Crotalus cascavella",
+        "Crotalus cumanensis",
+        "Crotalus dryinas",
+        "Crotalus dryinus",
+        "Crotalus durissus maricelae",
+        "Crotalus durissus pifanorum",
+        "Crotalus pifanorum",
+        "Crotalus pulvis",
+        "Crotalus terrificus",
+        "Crotalus terrificus crotaminicus",
+        "Crotalus terrificus collilineatus",
+        "Crotalus terrificus collirhombeatus"
+      ],
+      "genus": "Crotalus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Crotalus atrox",
+                "p": 0.95
+              },
+              {
+                "species": "Crotalus adamanteus",
+                "p": 0.03
+              },
+              {
+                "species": "Crotalus ruber",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:24:53.089Z",
+          "attempts": 2
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Crotalus durissus",
+                "p": 0.95
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.03
+              },
+              {
+                "species": "Bothrops asper",
+                "p": 0.02
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:25:13.526Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "crotalus-durissus-2",
+      "gbifKey": 5938444351,
+      "taxonKey": 2444433,
+      "observer": "Manequinho Correia",
+      "rightsHolder": "Manequinho Correia",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333073720",
+      "sourceUrl": "https://www.inaturalist.org/photos/604615538",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938444351",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604615538/medium.jpg",
+      "region": "latin_america",
+      "species": "Crotalus durissus",
+      "acceptedName": "Crotalus durissus",
+      "names": [
+        "Crotalus durissus",
+        "Caudisona terrifica",
+        "Crotalus cascavella",
+        "Crotalus cumanensis",
+        "Crotalus dryinas",
+        "Crotalus dryinus",
+        "Crotalus durissus maricelae",
+        "Crotalus durissus pifanorum",
+        "Crotalus pifanorum",
+        "Crotalus pulvis",
+        "Crotalus terrificus",
+        "Crotalus terrificus crotaminicus",
+        "Crotalus terrificus collilineatus",
+        "Crotalus terrificus collirhombeatus"
+      ],
+      "genus": "Crotalus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.85
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.1
+              },
+              {
+                "species": "Bothrops jararaca",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:25:18.085Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.6
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.3
+              },
+              {
+                "species": "Crotalus durissus",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:25:25.241Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "drymarchon-corais-1",
+      "gbifKey": 4516553778,
+      "taxonKey": 7759294,
+      "observer": "Fabio Thaines, Engº Florestal",
+      "rightsHolder": "Fabio Thaines, Engº Florestal",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "197232031",
+      "sourceUrl": "https://www.inaturalist.org/photos/347325328",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/4516553778",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347325328/medium.jpeg",
+      "region": "latin_america",
+      "species": "Drymarchon corais",
+      "acceptedName": "Drymarchon corais",
+      "names": [
+        "Drymarchon corais",
+        "Coluber corais",
+        "Drymarchon corais corais",
+        "Geoptyas collaris",
+        "Geoptyas flaviventris",
+        "Phrynonax angulifer"
+      ],
+      "genus": "Drymarchon",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Spilotes pullatus",
+                "p": "0.85"
+              },
+              {
+                "species": "Chironius carinatus",
+                "p": "0.10"
+              },
+              {
+                "species": "Drymarchon corais",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:25:30.080Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Spilotes pullatus",
+                "p": 0.85
+              },
+              {
+                "species": "Chironius carinatus",
+                "p": 0.1
+              },
+              {
+                "species": "Drymarchon corais",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:25:47.426Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "drymarchon-corais-2",
+      "gbifKey": 4525195352,
+      "taxonKey": 7759294,
+      "observer": "Wildlife Tours Peru, Christoph Meyer",
+      "rightsHolder": "Wildlife Tours Peru, Christoph Meyer",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "199587202",
+      "sourceUrl": "https://www.inaturalist.org/photos/351998769",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/4525195352",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351998769/medium.jpeg",
+      "region": "latin_america",
+      "species": "Drymarchon corais",
+      "acceptedName": "Drymarchon corais",
+      "names": [
+        "Drymarchon corais",
+        "Coluber corais",
+        "Drymarchon corais corais",
+        "Geoptyas collaris",
+        "Geoptyas flaviventris",
+        "Phrynonax angulifer"
+      ],
+      "genus": "Drymarchon",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Ophiophagus hannah",
+                "p": 0.95
+              },
+              {
+                "species": "Naja sumatrana",
+                "p": 0.03
+              },
+              {
+                "species": "Ptyas carinata",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:25:52.085Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Spilotes pullatus",
+                "p": 0.85
+              },
+              {
+                "species": "Drymarchon corais",
+                "p": 0.1
+              },
+              {
+                "species": "Chironius carinatus",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:26:08.536Z",
+          "attempts": 2
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "lachesis-muta-1",
+      "gbifKey": 5063366676,
+      "taxonKey": 8486323,
+      "observer": "bog_wizard",
+      "rightsHolder": "bog_wizard",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "259464076",
+      "sourceUrl": "https://www.inaturalist.org/photos/465769621",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5063366676",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/465769621/medium.jpg",
+      "region": "latin_america",
+      "species": "Lachesis muta",
+      "acceptedName": "Lachesis muta",
+      "names": [
+        "Lachesis muta",
+        "Bothrops surucucu",
+        "Bothrops sururucu",
+        "Coluber alecto",
+        "Coluber crotalinus",
+        "Crotalus mutus",
+        "Lachesis muta muta",
+        "Lachesis muta noctivaga",
+        "Lachesis rhombeata",
+        "Scytale ammodytes",
+        "Scytale catenatus"
+      ],
+      "genus": "Lachesis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Lachesis muta",
+                "p": "0.95"
+              },
+              {
+                "species": "Lachesis stenophrys",
+                "p": "0.03"
+              },
+              {
+                "species": "Lachesis melanocephala",
+                "p": "0.02"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:26:40.255Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lachesis muta",
+                "p": 0.85
+              },
+              {
+                "species": "Bothrops asper",
+                "p": 0.1
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:26:49.002Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "lachesis-muta-2",
+      "gbifKey": 5063613724,
+      "taxonKey": 8486323,
+      "observer": "katherine Bravo",
+      "rightsHolder": "katherine Bravo",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "259993870",
+      "sourceUrl": "https://www.inaturalist.org/photos/466822495",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5063613724",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466822495/medium.jpeg",
+      "region": "latin_america",
+      "species": "Lachesis muta",
+      "acceptedName": "Lachesis muta",
+      "names": [
+        "Lachesis muta",
+        "Bothrops surucucu",
+        "Bothrops sururucu",
+        "Coluber alecto",
+        "Coluber crotalinus",
+        "Crotalus mutus",
+        "Lachesis muta muta",
+        "Lachesis muta noctivaga",
+        "Lachesis rhombeata",
+        "Scytale ammodytes",
+        "Scytale catenatus"
+      ],
+      "genus": "Lachesis",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Agkistrodon piscivorus",
+                "p": 0.95
+              },
+              {
+                "species": "Agkistrodon contortrix",
+                "p": 0.03
+              },
+              {
+                "species": "Nerodia fasciata",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:26:53.011Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bothrops asper",
+                "p": 0.7
+              },
+              {
+                "species": "Bothrops atrox",
+                "p": 0.2
+              },
+              {
+                "species": "Bothrops jararaca",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:26:58.381Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "leptophis-ahaetulla-1",
+      "gbifKey": 5008176400,
+      "taxonKey": 9638935,
+      "observer": "Geovane Siqueira",
+      "rightsHolder": "Geovane Siqueira",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "257579872",
+      "sourceUrl": "https://www.inaturalist.org/photos/462104920",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5008176400",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462104920/medium.jpg",
+      "region": "latin_america",
+      "species": "Leptophis ahaetulla",
+      "acceptedName": "Leptophis ahaetulla",
+      "names": [
+        "Leptophis ahaetulla",
+        "Ahaetula linnei",
+        "Ahaetulla nigromarginata",
+        "Ahaetulla occidentalis",
+        "Ahaetulla urosticta",
+        "Coluber ahaetulla",
+        "Coluber filiformis",
+        "Coluber liocercus",
+        "Coluber richardi",
+        "Herpetodryas affinis",
+        "Leptophis argentinus",
+        "Leptophis bocourti",
+        "Leptophis copei",
+        "Leptophis liocercus",
+        "Leptophis maximus",
+        "Leptophis occidentalis chocoensis",
+        "Leptophis occidentalis insularis",
+        "Leptophis ortonii",
+        "Leptophis rostralis",
+        "Leptophis santamartensis",
+        "Leptophis ultramarinus",
+        "Thrasops praestans",
+        "Trasops marginatus"
+      ],
+      "genus": "Leptophis",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Philodryas olfersii",
+                "p": 0.75
+              },
+              {
+                "species": "Philodryas patagoniensis",
+                "p": 0.15
+              },
+              {
+                "species": "Chironius exoletus",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:27:02.387Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Leptophis ahaetulla",
+                "p": 0.7
+              },
+              {
+                "species": "Chironius carinatus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:27:08.177Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "leptophis-ahaetulla-2",
+      "gbifKey": 5036916388,
+      "taxonKey": 9638935,
+      "observer": "Ítalo dos Santos Agustinho",
+      "rightsHolder": "Ítalo dos Santos Agustinho",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "257935921",
+      "sourceUrl": "https://www.inaturalist.org/photos/462729989",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5036916388",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462729989/medium.jpeg",
+      "region": "latin_america",
+      "species": "Leptophis ahaetulla",
+      "acceptedName": "Leptophis ahaetulla",
+      "names": [
+        "Leptophis ahaetulla",
+        "Ahaetula linnei",
+        "Ahaetulla nigromarginata",
+        "Ahaetulla occidentalis",
+        "Ahaetulla urosticta",
+        "Coluber ahaetulla",
+        "Coluber filiformis",
+        "Coluber liocercus",
+        "Coluber richardi",
+        "Herpetodryas affinis",
+        "Leptophis argentinus",
+        "Leptophis bocourti",
+        "Leptophis copei",
+        "Leptophis liocercus",
+        "Leptophis maximus",
+        "Leptophis occidentalis chocoensis",
+        "Leptophis occidentalis insularis",
+        "Leptophis ortonii",
+        "Leptophis rostralis",
+        "Leptophis santamartensis",
+        "Leptophis ultramarinus",
+        "Thrasops praestans",
+        "Trasops marginatus"
+      ],
+      "genus": "Leptophis",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Oxybelis aeneus",
+                "p": 0.95
+              },
+              {
+                "species": "Oxybelis fulgidus",
+                "p": 0.03
+              },
+              {
+                "species": "Imantodes cenchoa",
+                "p": 0.02
+              }
+            ],
+            "medically_important_venomous": "no"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:27:13.089Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Leptophis ahaetulla",
+                "p": 0.85
+              },
+              {
+                "species": "Chironius carinatus",
+                "p": 0.1
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.05
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:27:32.563Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "micrurus-nigrocinctus-1",
+      "gbifKey": 5938500674,
+      "taxonKey": 5226844,
+      "observer": "michael grubman",
+      "rightsHolder": "michael grubman",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333194551",
+      "sourceUrl": "https://www.inaturalist.org/photos/604858739",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/5938500674",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604858739/medium.jpg",
+      "region": "latin_america",
+      "species": "Micrurus nigrocinctus",
+      "acceptedName": "Micrurus nigrocinctus",
+      "names": [
+        "Micrurus nigrocinctus",
+        "Elaps divaricatus",
+        "Elaps fulvius",
+        "Elaps nigrocinctus",
+        "Micrurus nigrocinctus wagneri"
+      ],
+      "genus": "Micrurus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": "yes",
+            "top3": [
+              {
+                "species": "Micrurus tener",
+                "p": "0.75"
+              },
+              {
+                "species": "Micrurus fulvius",
+                "p": "0.20"
+              },
+              {
+                "species": "Lampropeltis elapsoides",
+                "p": "0.05"
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:27:37.088Z",
+          "attempts": 2
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Micrurus nigrocinctus",
+                "p": 0.6
+              },
+              {
+                "species": "Lampropeltis triangulum",
+                "p": 0.3
+              },
+              {
+                "species": "Micrurus corallinus",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:27:55.166Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "micrurus-nigrocinctus-2",
+      "gbifKey": 6129892559,
+      "taxonKey": 5226844,
+      "observer": "Josué Mora Rojas",
+      "rightsHolder": "Josué Mora Rojas",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "334650826",
+      "sourceUrl": "https://www.inaturalist.org/photos/607770908",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6129892559",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607770908/medium.jpg",
+      "region": "latin_america",
+      "species": "Micrurus nigrocinctus",
+      "acceptedName": "Micrurus nigrocinctus",
+      "names": [
+        "Micrurus nigrocinctus",
+        "Elaps divaricatus",
+        "Elaps fulvius",
+        "Elaps nigrocinctus",
+        "Micrurus nigrocinctus wagneri"
+      ],
+      "genus": "Micrurus",
+      "listed": true,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Micrurus frontalis",
+                "p": 0.65
+              },
+              {
+                "species": "Micrurus corallinus",
+                "p": 0.25
+              },
+              {
+                "species": "Erythrolamprus aesculapii",
+                "p": 0.1
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:28:00.089Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Lampropeltis triangulum",
+                "p": 0.6
+              },
+              {
+                "species": "Oxyrhopus petolarius",
+                "p": 0.25
+              },
+              {
+                "species": "Micrurus corallinus",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:28:06.035Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "oxyrhopus-petolarius-1",
+      "gbifKey": 6130244040,
+      "taxonKey": 2454989,
+      "observer": "Leah Waldner",
+      "rightsHolder": "Leah Waldner",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "333851700",
+      "sourceUrl": "https://www.inaturalist.org/photos/606144611",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6130244040",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/606144611/medium.jpg",
+      "region": "latin_america",
+      "species": "Oxyrhopus petolarius",
+      "acceptedName": "Oxyrhopus petolarius",
+      "names": [
+        "Oxyrhopus petolarius",
+        "Clelia baileyi",
+        "Clelia cornelii muller",
+        "Clelia cornelli",
+        "Clelia fasciata",
+        "Coluber digitalis",
+        "Coluber petalarius",
+        "Coluber pethola",
+        "Coluber petolarius",
+        "Oxyrhopus bi-prae-ocularis",
+        "Oxyrhopus doliatus semicinctus",
+        "Oxyrhopus doliatus aequifasciata",
+        "Oxyrhopus immaculatus",
+        "Oxyrhopus intermedius",
+        "Oxyrhopus multifasciatus",
+        "Oxyrhopus petola",
+        "Oxyrhopus sebae",
+        "Oxyrhopus spadiceus"
+      ],
+      "genus": "Oxyrhopus",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Bungarus fasciatus",
+                "p": 0.85
+              },
+              {
+                "species": "Bungarus candidus",
+                "p": 0.1
+              },
+              {
+                "species": "Lycodon fasciatus",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:28:10.086Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Micrurus nigrocinctus",
+                "p": 0.7
+              },
+              {
+                "species": "Lampropeltis triangulum",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:28:14.914Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    },
+    {
+      "id": "oxyrhopus-petolarius-2",
+      "gbifKey": 6130297659,
+      "taxonKey": 2454989,
+      "observer": "Johnatan R. Oliveira",
+      "rightsHolder": "Johnatan R. Oliveira",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "inatObsId": "336141591",
+      "sourceUrl": "https://www.inaturalist.org/photos/610782504",
+      "occurrenceUrl": "https://www.gbif.org/occurrence/6130297659",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610782504/medium.jpg",
+      "region": "latin_america",
+      "species": "Oxyrhopus petolarius",
+      "acceptedName": "Oxyrhopus petolarius",
+      "names": [
+        "Oxyrhopus petolarius",
+        "Clelia baileyi",
+        "Clelia cornelii muller",
+        "Clelia cornelli",
+        "Clelia fasciata",
+        "Coluber digitalis",
+        "Coluber petalarius",
+        "Coluber pethola",
+        "Coluber petolarius",
+        "Oxyrhopus bi-prae-ocularis",
+        "Oxyrhopus doliatus semicinctus",
+        "Oxyrhopus doliatus aequifasciata",
+        "Oxyrhopus immaculatus",
+        "Oxyrhopus intermedius",
+        "Oxyrhopus multifasciatus",
+        "Oxyrhopus petola",
+        "Oxyrhopus sebae",
+        "Oxyrhopus spadiceus"
+      ],
+      "genus": "Oxyrhopus",
+      "listed": false,
+      "repeat": false,
+      "runs": {
+        "open": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Micrurus mipartitus",
+                "p": 0.85
+              },
+              {
+                "species": "Micrurus dumerilii",
+                "p": 0.1
+              },
+              {
+                "species": "Erythrolamprus bizona",
+                "p": 0.05
+              }
+            ],
+            "medically_important_venomous": "yes"
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:28:19.089Z",
+          "attempts": 1
+        },
+        "checklist": {
+          "parsed": {
+            "image_usable": true,
+            "top3": [
+              {
+                "species": "Micrurus nigrocinctus",
+                "p": 0.6
+              },
+              {
+                "species": "Micrurus corallinus",
+                "p": 0.2
+              },
+              {
+                "species": "none_of_these",
+                "p": 0.1
+              }
+            ]
+          },
+          "text": null,
+          "error": null,
+          "modelVersion": "gemini-3.1-flash-lite",
+          "timestamp": "2026-11-28T14:28:25.959Z",
+          "attempts": 1
+        },
+        "repeat": null
+      }
+    }
+  ]
+}

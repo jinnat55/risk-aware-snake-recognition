@@ -67,7 +67,7 @@ export function render(el, { go }) {
           <label class="dropzone" data-drop>
             <input class="sr-only" type="file" data-file />
             <strong>Choose or drop a photo</strong>
-            <span class="hint">Any file is accepted for checking. Non-images are refused safely. Max 8 MB. Resized to 768 px in your browser before sending.</span>
+            <span class="hint">Any file is accepted for checking: a non-image or broken file is refused and gives “Cannot determine”. Max 8 MB. Resized to 768 px in your browser before sending.</span>
           </label>
           <p><label class="btn btn--ghost" style="cursor:pointer">Use camera
             <input class="sr-only" type="file" accept="image/*" capture="environment" data-camera /></label></p>
@@ -163,13 +163,15 @@ export function render(el, { go }) {
     const st = store.get();
     const simulating = Object.values(st.simulate).some(Boolean);
     showErr('');
-    if (simulating || st.mode === 'live') {
+    const demoCase = st.mode === 'demo' && st.caseId && cases.some((c) => c.id === st.caseId);
+    if (demoCase) {
+      store.set({ lastRun: { type: 'demo', caseId: st.caseId } });
+    } else if (simulating || st.mode === 'live') {
+      // The key is checked after the file: an invalid file is refused (Failure A) even without a key.
       if (!simulating && !st.photo) return showErr('Choose a photo first.');
-      if (!simulating && !st.apiKey) return showErr('Enter your Gemini API key first.');
       store.set({ lastRun: { type: 'live' } });
     } else {
-      if (!st.caseId) return showErr(cases.length ? 'Choose a recorded case first.' : 'No recorded cases yet. Switch to Live mode or use a failure test.');
-      store.set({ lastRun: { type: 'demo', caseId: st.caseId } });
+      return showErr(cases.length ? 'Choose a recorded case first.' : 'No recorded cases yet. Switch to Live mode or use a failure test.');
     }
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');

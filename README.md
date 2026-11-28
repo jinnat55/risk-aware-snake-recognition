@@ -6,37 +6,10 @@ A web tool that decides when an AI should refuse to identify a snake.
 
 ## What it is
 
-Gemini vision proposes up to three species from a regional checklist (South Asia, Sub-Saharan Africa, Latin America). Deterministic code in `src/engine/decision.js`, not the model, turns that proposal into exactly one outcome:
-
-| Outcome | When |
-| --- | --- |
-| **Cannot determine** | Any error, timeout, rate limit, unreadable answer, unusable photo, "none of these", a species outside the regional checklist, top score below 0.60, or a medically important alternative at 0.10 or more when the top answer is not listed. The user is told to treat the snake as potentially venomous and go to a hospital. |
-| **Potentially venomous** | Top answer is on WHO's medically important list for the region, and no rule above fired. |
-| **Not on the WHO list for this region** | Top answer not listed, score 0.60 or more, no listed alternative at 0.10 or more. This is **not** a safety statement. |
-
-First aid on every screen is static WHO guidance, never AI output. The first screen asks "Has someone been bitten?" and a "yes" goes straight to that guidance.
-
-## Safety disclaimer
-
-This is a research demo. It is **not a medical device**, not a diagnosis and not triage. Any snakebite is a medical emergency: go to the nearest health facility. Never approach a snake to photograph it.
-
-## What it is and is not
+Gemini vision proposes up to three species from a regional checklist (South Asia, Sub-Saharan Africa, Latin America). Deterministic code in `src/engine/decision.js`, not the model, turns that proposal into exactly one outcome. First aid on every screen is static WHO guidance, never AI output. The first screen asks "Has someone been bitten?" and a "yes" goes straight to that guidance.
 
 - It **is** a research demo of a decision layer: a vision model proposes, deterministic code decides, and it refuses when unsure.
 - It **is not** a medical device, a diagnosis, or triage. It cannot tell you a snake is harmless, and no screen ever says so. Any bite is an emergency.
-
-## How to run
-
-```bash
-npm install
-npm run dev     # local dev server
-npm test        # unit tests: every decision rule, Gemini client, replay, benchmark metrics
-npm run build   # static build into docs/ (GitHub Pages: main branch, /docs)
-```
-
-- **Demo mode** needs no key and replays real Gemini outputs recorded earlier. The result screen says "Recorded real model output (replay), not live".
-- **Live mode** asks for your own Gemini API key (default model `gemini-3.8-flash`, shown on the result). The key stays in browser memory only, is never stored or logged, and goes only to Google's API. Photos are resized to 768 px in the browser first. Free-tier Gemini may use prompts to improve Google products. We store nothing.
-- **Run benchmark** (`#benchmark`) reproduces the evaluation in your browser with your own key (about 126 calls, at least 4 s apart, pausable, state downloadable as JSON).
 
 ## Decision rules
 
@@ -44,22 +17,38 @@ npm run build   # static build into docs/ (GitHub Pages: main branch, /docs)
 | --- | --- |
 | **Cannot determine** (ABSTAIN) | Request error, timeout or HTTP 429; unreadable AI answer; non-image or corrupt file; photo marked unusable; top answer `none_of_these`; top answer not on the regional checklist; top score below 0.60; or the top answer is not WHO-listed but another top-3 candidate that is WHO-listed has p >= 0.10. Message: treat as potentially venomous, go to a hospital now. |
 | **Potentially venomous** | Top answer is on WHO's medically important list for the region, score >= 0.60, no rule above fired. |
-| **Not on the WHO list for this region** | Top answer not listed, score >= 0.60, no listed candidate at p >= 0.10. This is **not** a safety statement. |
+| **Not on the WHO list for this region** | Top answer not listed, score >= 0.60, no listed candidate at p >= 0.10. The message always says: "This is NOT a safety statement. Any bite is an emergency." |
 
-The rules live in `src/engine/decision.js`, with a test for every trigger in `src/engine/decision.test.js`. First aid on every screen is static WHO guidance, never AI output.
+The rules live in `src/engine/decision.js`, with a test for every trigger in `src/engine/decision.test.js`. `src/ui/copy.test.js` checks that no user-facing text says "safe" or "harmless" and that the static first aid matches WHO Box 1.
 
 ## Safety disclaimer
 
 This is a research demo. It is **not a medical device**, not a diagnosis and not triage. Never delay care because of anything this tool shows: any snakebite is a medical emergency, go to the nearest health facility. Never approach a snake to photograph it.
 
+## How to run
+
+```bash
+npm install
+npm run dev     # local dev server
+npm test        # unit tests: every decision rule, copy and first-aid checks, Gemini client, replay, benchmark
+npm run build   # static build into docs/ (GitHub Pages: main branch, /docs)
+```
+
+- **Demo mode** needs no key and replays real Gemini outputs recorded earlier. The result screen says "Recorded real model output (replay), not live".
+- **Live mode** asks for your own Gemini API key (default model `gemini-3.8-flash`, shown on the result). The key stays in browser memory only: it is never stored or logged, never put in the URL, and goes only to Google's API in a request header. Photos are resized to 768 px in the browser first. Free-tier Gemini may use prompts to improve Google products. There is no server and we store no photos or results.
+- **Failure tests**: a non-image or corrupt file is refused with "Cannot determine" (no key needed). Labelled "Simulate failure" switches fake a timeout, HTTP 429 or an unreadable answer; Retry turns the switch off and runs the same request for real.
+- **Run benchmark** (`#benchmark`) reproduces the evaluation in your browser with your own key (about 126 calls, at least 4 s apart). It can be paused, resumes after a reload (progress, never the key, is kept in the browser's local storage; "Clear saved progress" removes it), and downloads its state and `eval_results.json`.
+
 ## Evaluation
 
-Data: iNaturalist research-grade photos (CC-licensed) via GBIF, 30 species, 10 per region (South Asia, Sub-Saharan Africa, Latin America), 5 on WHO's medically important list and 5 not, up to 2 photos per species (56 photos in the first run; some species had fewer). The other checklist species are distractors. Conditions: open question vs regional checklist, plus repeat runs on 6 photos. Pinned model `gemini-3.8-flash`, temperature 0, photos at 768 px. Full format and code: `src/eval/`, results in `src/data/eval_results.json`.
+Data: iNaturalist research-grade photos (CC-licensed) via GBIF, 30 species, 10 per region (South Asia, Sub-Saharan Africa, Latin America), 5 on WHO's medically important list and 5 not, up to 2 photos per species (some species have fewer). The other checklist species are distractors. Conditions: open question vs regional checklist, plus repeat runs on 6 photos. Pinned model `gemini-3.8-flash`, temperature 0, photos at 768 px. Full format and code: `src/eval/`, results in `src/data/eval_results.json`.
+
+Scoring notes: in the checklist condition the answer must equal the checklist name. In the open condition the checklist name, the GBIF accepted name or any GBIF synonym counts (GBIF may treat a checklist name such as *Xenochrophis piscator* as a synonym). Calls that fail for network, timeout, rate-limit or photo-download reasons are left out of the numbers and reported, not counted as model errors; an unreadable model answer is counted (as wrong and as "Cannot determine").
 
 <!-- PARENT: final results table (per region and overall), model version string, run date -->
 <!-- RESULTS_TABLE -->
 
-- Earlier preliminary run (mixed models, flawed, not comparable): checklist top-1 37/56 (66%), open 13/56 (23%); 2/30 venomous called not-listed by raw top-1; cautious rules flagged 30/30 venomous but also 12/26 not-listed; 8 wrong checklist answers had p >= 0.8.
+- Earlier preliminary run (56 photos, mixed models, flawed, not comparable): checklist top-1 37/56 (66%), open 13/56 (23%); 2/30 venomous called not-listed by raw top-1; cautious rules flagged 30/30 venomous but also 12/26 not-listed; 8 wrong checklist answers had p >= 0.8.
 - Context: SnakeCLEF 2024 (CEUR-WS Vol-3740, paper 188): Track 1 best 83.6 vs baseline 64.3; by region India 81.16, Central America 91.01, Southern Africa about 75.8. Even the best systems vary by region and are far from perfect for a safety use.
 
 ## Limits
@@ -74,7 +63,7 @@ Small n; clean research-grade photos; a closed species set (30 test species insi
 
 ## Development disclosure
 
-All work was done during the hackathon period, 21-28 Nov 2026. Built with Three.js, Vite and Vitest. Separate from the author's other projects; no code is shared.
+All code, evaluation, UI and write-up were created on 28 Nov 2026, within the hackathon period. Built with Three.js, Vite and Vitest. Separate from the author's other projects; no code is shared.
 
 ## Credits
 

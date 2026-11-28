@@ -22,6 +22,19 @@ import * as THREE from 'three';
 
 const live = new Set();
 
+/**
+ * Phones and low-end machines: capped pixel ratio, no MSAA, fewer segments, simpler material,
+ * 30 fps cap. Keeps the main thread free for the emergency UI.
+ */
+export function isLowPower() {
+  if (typeof window === 'undefined') return false;
+  const coarse = window.matchMedia?.('(pointer: coarse)').matches;
+  const cores = navigator.hardwareConcurrency || 8;
+  const mem = navigator.deviceMemory || 8;
+  const saveData = navigator.connection?.saveData === true;
+  return !!(coarse || cores <= 4 || mem <= 4 || saveData);
+}
+
 /** Trigger recoil on every live snake instance (e.g. when ABSTAIN is shown). */
 export function recoil() {
   live.forEach((s) => s.recoil());
@@ -37,15 +50,18 @@ const PALETTE = {
 
 /* ---------- textures ---------- */
 
-function makeScaleTextures(anisotropy) {
+function makeScaleTextures(anisotropy, k = 1) {
+  // Drawn in 1024x512 units; k < 1 renders a smaller canvas (phones) with the same pattern.
   const W = 1024;
   const H = 512;
   const color = document.createElement('canvas');
   const bump = document.createElement('canvas');
-  color.width = bump.width = W;
-  color.height = bump.height = H;
+  color.width = bump.width = Math.round(W * k);
+  color.height = bump.height = Math.round(H * k);
   const c = color.getContext('2d');
   const b = bump.getContext('2d');
+  c.scale(k, k);
+  b.scale(k, k);
 
   // u (x) runs along the body, v (y) runs around it: y=0 top/dorsal, y=H/2 belly.
   const g = c.createLinearGradient(0, 0, 0, H);
@@ -191,15 +207,16 @@ export function createSnake(container, opts = {}) {
   const compact = variant === 'compact';
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motionQuery.matches;
+  const lowPower = opts.lowPower ?? isLowPower();
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer = new THREE.WebGLRenderer({ antialias: !lowPower, alpha: true, powerPreference: 'low-power' });
   } catch {
     container.classList.add('snake--no-webgl');
     return { ok: false, recoil() {}, dispose() {}, setPaused() {} };
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -227,7 +244,7 @@ export function createSnake(container, opts = {}) {
   under.position.set(1.5, 0.3, 2.5);
   scene.add(under);
 
-  const { map, bumpMap } = makeScaleTextures(renderer.capabilities.getMaxAnisotropy());
+  const { map, bumpMap } = makeScaleTextures(Math.min(renderer.capabilities.getMaxAnisotropy(), lowPower ? 2 : 8), lowPower ? 0.5 : 1);
   map.repeat.set(7, 1);
   bumpMap.repeat.set(7, 1);
   const skin = new THREE.MeshPhysicalMaterial({
@@ -236,9 +253,9 @@ export function createSnake(container, opts = {}) {
     bumpScale: 2.2,
     roughness: 0.42,
     metalness: 0.0,
-    clearcoat: 0.6,
+    clearcoat: lowPower ? 0 : 0.6, // 0 skips the clearcoat shader path
     clearcoatRoughness: 0.35,
-    sheen: 0.25,
+    sheen: lowPower ? 0 : 0.25,
     sheenColor: new THREE.Color(0x2fbf71),
   });
 
@@ -257,8 +274,8 @@ export function createSnake(container, opts = {}) {
   /* body */
   const R = 0.34;
   const CTRL = 24;
-  const SEG = compact ? 140 : 220;
-  const RAD = compact ? 16 : 24;
+  const SEG = lowPower ? (compact ? 90 : 140) : compact ? 140 : 220;
+  const RAD = lowPower ? (compact ? 12 : 16) : compact ? 16 : 24;
   const ctrl = Array.from({ length: CTRL }, () => new THREE.Vector3());
   const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal');
   layoutControls(0);
@@ -420,8 +437,14 @@ export function createSnake(container, opts = {}) {
     tips[1].rotation.x = -flick;
   }
 
-  function frame() {
+  let lastRender = 0;
+  function frame(ts) {
     raf = 0;
+    if (lowPower && ts - lastRender < 31) {
+      schedule(); // 30 fps cap on phones
+      return;
+    }
+    lastRender = ts;
     const dt = Math.min(clock.getDelta(), 0.05);
     time += dt;
     pointerSmoothed.lerp(pointer, 1 - Math.pow(0.02, dt));

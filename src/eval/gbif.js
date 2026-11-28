@@ -63,15 +63,69 @@ export function pickImages(results, n = IMAGES_PER_SPECIES) {
   return out;
 }
 
-/** Fetch candidates for one species. Returns {images, error, taxonKey, matched}. */
-export async function discoverSpecies({ species, region, fetchImpl = (...a) => fetch(...a) }) {
+export const synonymsUrl = (key) => `${GBIF_API}/species/${key}/synonyms?limit=100`;
+
+/** Binomial, lower case: "Naja naja naja (Linnaeus)" -> "naja naja". Used to compare names. */
+export const binomial = (s) => String(s ?? '').trim().toLowerCase().replace(/[_\s]+/g, ' ').split(' ').slice(0, 2).join(' ');
+
+/** GET JSON with one retry on 429/5xx. Mock fetches without `ok` are treated as OK. */
+async function getJson(url, fetchImpl, sleep) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetchImpl(url);
+    const status = res.status ?? 200;
+    if ((status === 429 || status >= 500) && attempt < 2) {
+      await sleep(2000 * (attempt + 1));
+      continue;
+    }
+    if (res.ok === false) throw new Error(`HTTP ${status}`);
+    return res.json();
+  }
+}
+
+/**
+ * Fetch candidates for one species.
+ * Synonyms: GBIF may treat the checklist name as a synonym (e.g. Xenochrophis piscator -> Fowlea piscator).
+ * We search occurrences under the ACCEPTED taxon, and record the checklist name, the matched name, the
+ * accepted name and the accepted taxon's synonyms, so the open-question condition can accept any of them.
+ * Returns {images, error, retryable, taxonKey, matched, status, acceptedName, synonyms}.
+ */
+export async function discoverSpecies({ species, region, fetchImpl = (...a) => fetch(...a), sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   try {
-    const m = await (await fetchImpl(matchUrl(species))).json();
-    const taxonKey = m.usageKey ?? m.speciesKey;
-    if (!taxonKey || m.matchType === 'NONE') return { images: [], error: 'No GBIF match', taxonKey: null, matched: m.scientificName ?? null };
-    const r = await (await fetchImpl(occurrenceUrl(taxonKey, region))).json();
-    return { images: pickImages(r.results ?? []), error: null, taxonKey, matched: m.scientificName ?? null, candidates: (r.results ?? []).length };
+    const m = await getJson(matchUrl(species), fetchImpl, sleep);
+    if (!m?.usageKey || m.matchType === 'NONE') {
+      return { images: [], error: 'No GBIF match', retryable: false, taxonKey: null, matched: m?.scientificName ?? null };
+    }
+    const isSynonym = m.synonym === true || /SYNONYM/i.test(String(m.status ?? ''));
+    const taxonKey = isSynonym ? m.acceptedUsageKey ?? m.speciesKey ?? m.usageKey : m.usageKey;
+    let acceptedName = isSynonym ? m.species ?? null : m.canonicalName ?? m.species ?? species;
+    let synonyms = [];
+    try {
+      const syn = await getJson(synonymsUrl(taxonKey), fetchImpl, sleep);
+      synonyms = [...new Set((syn?.results ?? []).map((x) => x.canonicalName ?? x.species).filter(Boolean))];
+    } catch {
+      /* synonyms are optional */
+    }
+    if (isSynonym && !acceptedName) {
+      try {
+        const a = await getJson(`${GBIF_API}/species/${taxonKey}`, fetchImpl, sleep);
+        acceptedName = a?.canonicalName ?? a?.scientificName ?? null;
+      } catch {
+        /* leave null */
+      }
+    }
+    const r = await getJson(occurrenceUrl(taxonKey, region), fetchImpl, sleep);
+    return {
+      images: pickImages(r?.results ?? []),
+      error: null,
+      retryable: false,
+      taxonKey,
+      matched: m.scientificName ?? null,
+      status: m.status ?? null,
+      acceptedName,
+      synonyms,
+      candidates: (r?.results ?? []).length,
+    };
   } catch (e) {
-    return { images: [], error: `GBIF request failed (${e?.message ?? 'network'})`, taxonKey: null, matched: null };
+    return { images: [], error: `GBIF request failed (${e?.message ?? 'network'})`, retryable: true, taxonKey: null, matched: null };
   }
 }

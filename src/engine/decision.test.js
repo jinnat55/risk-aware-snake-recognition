@@ -180,3 +180,35 @@ describe('checklist data', () => {
     expect(p.top3[0].species).toBe('b');
   });
 });
+
+describe('review additions (edge cases)', () => {
+  it('listed alternative just below 0.10 does not block NOT_LISTED', () => {
+    const d = run(ok([{ species: 'Lycodon aulicus', p: 0.8 }, { species: 'Bungarus caeruleus', p: 0.09 }]));
+    expect(d.state).toBe(STATES.NOT_LISTED);
+  });
+  it('image_usable = false shows no species even if the model listed some', () => {
+    const d = run(ok([{ species: 'Ptyas mucosa', p: 0.9 }], false));
+    expect(d.state).toBe(STATES.ABSTAIN);
+    expect(d.top1).toBeNull();
+    expect(d.candidates).toEqual([]);
+  });
+  it('a listed species given first in the array but with a lower score is not treated as top-1', () => {
+    const d = run(ok([{ species: 'Bungarus caeruleus', p: 0.2 }, { species: 'Lycodon aulicus', p: 0.75 }]));
+    expect(d.top1.species).toBe('Lycodon aulicus');
+    expect(d.reasons).toEqual([REASONS.LISTED_ALTERNATIVE]);
+  });
+  it('an empty answer (e.g. blocked by a content filter) is MALFORMED', () => {
+    expect(run('').reasons).toEqual([REASONS.MALFORMED]);
+    expect(run(null).reasons).toEqual([REASONS.MALFORMED]);
+  });
+  it('scores given as percentages (85 instead of 0.85) are MALFORMED, not trusted', () => {
+    expect(run(ok([{ species: 'Ptyas mucosa', p: 85 }])).reasons).toEqual([REASONS.MALFORMED]);
+  });
+  it('an error always abstains with no species, whatever else is passed', () => {
+    for (const type of ['timeout', 'rate_limit', 'network', 'http']) {
+      const d = decide({ region: R, checklist, response: ok([{ species: 'Ptyas mucosa', p: 0.99 }]), error: { type } });
+      expect(d.state).toBe(STATES.ABSTAIN);
+      expect(d.top1).toBeNull();
+    }
+  });
+});

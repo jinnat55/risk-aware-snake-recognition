@@ -8,9 +8,31 @@ const pct = (p) => `${Math.round(p * 100)}%`;
 
 const cell = (r) => html`<td>${fmtRatio(r)} <span class="hint">(${fmtPct(r)})</span></td>`;
 
+/** Phone layout: one card per region instead of a 12-column table. */
+export function metricsCards(metrics) {
+  const rows = (m) => [
+    ['Photos', html`${m.n_images}`],
+    ['Species top-1, open question', html`${fmtRatio(m.species_top1.open)} (${fmtPct(m.species_top1.open)})`],
+    ['Species top-1, checklist', html`${fmtRatio(m.species_top1.checklist)} (${fmtPct(m.species_top1.checklist)})`],
+    ['Genus top-1, open / checklist', html`${fmtRatio(m.genus_top1.open)} / ${fmtRatio(m.genus_top1.checklist)}`],
+    ['Venomous photos flagged', html`${fmtRatio(m.venomous_flagged)} (${fmtPct(m.venomous_flagged)})`],
+    ['Not-listed photos flagged', html`${fmtRatio(m.not_listed_flagged)} (${fmtPct(m.not_listed_flagged)})`],
+    ['Cannot determine (abstained)', html`${fmtRatio(m.abstain)} (${fmtPct(m.abstain)})`],
+    ['Confident wrong, p ≥ 0.8 (checklist)', html`${fmtRatio(m.confident_wrong.checklist)}`],
+    ['Repeat agreement', html`${fmtRatio(m.repeat_agreement)}`],
+    ['Venomous called not-listed by raw top-1', html`${fmtRatio(m.raw_top1_venomous_called_not_listed)}`],
+  ];
+  return html`<div class="eval-cards">${Object.keys(metrics).map(
+    (k) => html`<section class="eval-card" aria-label="${REGION_LABEL[k] ?? k}">
+      <h3>${REGION_LABEL[k] ?? k}</h3>
+      <dl>${rows(metrics[k]).map(([t, v]) => html`<div><dt>${t}</dt><dd>${v}</dd></div>`)}</dl>
+    </section>`
+  )}</div>`;
+}
+
 export function metricsTable(metrics) {
   const keys = Object.keys(metrics);
-  return html`<div class="table-wrap"><table class="eval-table">
+  return html`<div class="table-wrap table-wrap--metrics"><table class="eval-table">
     <caption class="sr-only">Evaluation metrics per region and overall</caption>
     <thead><tr>
       <th scope="col">Region</th><th scope="col">Photos</th>
@@ -37,7 +59,7 @@ export function metricsTable(metrics) {
 /** Grouped horizontal bar chart in plain SVG. series: [{label, cls, get(m) -> {k,n}}] */
 function barChart({ title, desc, metrics, series }) {
   const keys = Object.keys(metrics);
-  const W = 420, rowH = 20, gap = 14, left = 96, right = 70;
+  const W = 350, rowH = 22, gap = 14, left = 112, right = 52; // small viewBox: readable text on a 390 px phone
   const groupH = series.length * rowH + gap;
   const H = keys.length * groupH + 6;
   const inner = W - left - right;
@@ -49,7 +71,7 @@ function barChart({ title, desc, metrics, series }) {
         const frac = r.n ? r.k / r.n : 0;
         const yy = y + i * rowH;
         return `<rect class="${s.cls}" x="${left}" y="${yy}" width="${Math.max(frac * inner, frac > 0 ? 2 : 0)}" height="${rowH - 4}" rx="3"/>
-          <text x="${left + frac * inner + 6}" y="${yy + rowH - 8}">${r.k}/${r.n}</text>`;
+          <text x="${left + frac * inner + 6}" y="${yy + rowH - 7}">${r.k}/${r.n}</text>`;
       })
       .join('');
     const label = `<text class="muted" x="${left - 8}" y="${y + (series.length * rowH) / 2 + 2}" text-anchor="end">${REGION_LABEL[k]?.replace('Sub-Saharan Africa', 'Sub-Sah. Africa') ?? k}</text>`;
@@ -139,7 +161,9 @@ export function caption(results) {
   const v = results.model?.versions?.length ? results.model.versions.join(', ') : 'not reported';
   return html`<p class="firstaid__source">Model <strong>${results.model?.id}</strong> (version reported by the API: ${v}), temperature ${results.model?.temperature ?? 0}, photos resized to ${results.model?.maxImagePx ?? 768} px. Run on ${date}.
     ${results.complete === false ? html` <strong>Partial run: not all calls finished.</strong>` : ''}
-    ${results.counts?.calls_with_error ? html` ${results.counts.calls_with_error} of ${results.counts.calls} calls ended in an error; they count as wrong and as cannot determine.` : ''}</p>`;
+    ${results.counts?.calls_with_error ? html` ${results.counts.calls_with_error} of ${results.counts.calls} model answers could not be read; they count as wrong and as cannot determine.` : ''}
+    ${results.counts?.calls_failed ? html` ${results.counts.calls_failed} calls failed for network, timeout, rate-limit or photo-download reasons and are left out of the numbers (not counted as model errors).` : ''}
+    In the open question, the checklist name, the GBIF accepted name or a GBIF synonym all count as correct.</p>`;
 }
 
 export function fullReport(results) {
@@ -150,6 +174,7 @@ export function fullReport(results) {
       <div class="panel__title"><h2 id="final-title">Results</h2><span class="tag">${results.model?.id}, temperature 0</span></div>
       ${caption(results)}
       ${metricsTable(metrics)}
+      ${metricsCards(metrics)}
       <p class="firstaid__source">“Flagged” means the full decision engine said potentially venomous or cannot determine. “Raw top-1” is the model's top answer before our rules.</p>
     </section>
     <section class="panel" aria-labelledby="chart-title"><h2 id="chart-title">Charts</h2>${charts(metrics)}</section>

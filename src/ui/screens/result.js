@@ -3,7 +3,7 @@ import { store } from '../store.js';
 import { STATES } from '../../engine/decision.js';
 import { outcomeBanner, candidatesTable } from '../components/outcome.js';
 import { firstAid } from '../components/firstAid.js';
-import { createSnake } from '../../three/snake.js';
+import { mountSnake } from '../../three/lazy.js';
 import { runAnalysis } from '../analyze.js';
 import { KIND_LABEL } from '../../engine/replay.js';
 
@@ -28,7 +28,8 @@ function runCard(r, i) {
 }
 
 /**
- * Step 4: the outcome. Order on the page is fixed: banner, first aid, then details.
+ * Step 4: the outcome. Order on the page is fixed: banner (first thing seen), where the answer came from
+ * (replay / simulated / refused file), first aid, then details.
  * Static first aid and the disclaimer appear in every state.
  */
 export function render(el, { go }) {
@@ -43,18 +44,18 @@ export function render(el, { go }) {
       html`
         <div class="screen">
           <h1 class="sr-only">Result</h1>
+          ${outcomeBanner(d)}
           ${info?.replay
-            ? html`<div class="notice notice--warn"><p><strong>Recorded real model output (replay), not live.</strong>
+            ? html`<div class="notice notice--warn notice--provenance"><p><strong>Recorded real model output (replay), not live.</strong>
                 This is what ${info.model ?? 'the model'} returned when we ran this photo earlier${info.recordedAt ? ` (${info.recordedAt})` : ''}.
                 ${info.caseInfo ? html`Case: ${info.caseInfo.title} (${KIND_LABEL[info.caseInfo.kind] ?? info.caseInfo.kind}).` : ''}</p></div>`
             : ''}
           ${info?.simulated
-            ? html`<div class="notice notice--warn"><p><strong>Simulated failure (${info.simulated}).</strong> You turned this on to test the abstain path. No AI answer was used.</p></div>`
+            ? html`<div class="notice notice--warn notice--provenance"><p><strong>Simulated failure (${info.simulated}).</strong> You turned this on to test the abstain path. No AI answer was used.</p></div>`
             : ''}
           ${info?.invalidReason
-            ? html`<div class="notice notice--warn"><p><strong>The file was refused.</strong> ${info.invalidReason} No species is shown.</p></div>`
+            ? html`<div class="notice notice--warn notice--provenance"><p><strong>The file was refused.</strong> ${info.invalidReason} No species is shown.</p></div>`
             : ''}
-          ${outcomeBanner(d)}
           ${firstAid({ urgent: d.state === STATES.ABSTAIN })}
           ${photoFigure(info?.photo)}
           ${info?.runs?.length > 1
@@ -95,7 +96,7 @@ export function render(el, { go }) {
     el.querySelector('[data-retry]')?.addEventListener('click', retry);
     const slot = el.querySelector('[data-recoil-slot]');
     if (slot) {
-      snake = createSnake(slot, { variant: 'compact', label: 'Snake recoiling. Decorative.' });
+      snake = mountSnake(slot, { variant: 'compact', label: 'Snake recoiling. Decorative.' });
       setTimeout(() => snake?.recoil(), 120);
     }
     announce(`${d.label}. ${d.message}`);

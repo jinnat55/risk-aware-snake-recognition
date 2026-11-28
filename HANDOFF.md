@@ -109,3 +109,19 @@ For `kind: "repeat"`, `recorded` is an array of exactly 2 such objects. A record
 RUN = {"parsed": object|null, "text": string|null (malformed only), "error": null|{"type","status"}, "modelVersion": "...", "timestamp": "ISO", "attempts": 1}
 ```
 `metrics` groups hold {k,n} pairs: species_top1.{open,checklist}, genus_top1.{open,checklist}, venomous_flagged, not_listed_flagged, abstain, confident_wrong.{checklist,open}, repeat_agreement, raw_top1_venomous_called_not_listed, plus checklist_states counts. The Evaluation screen recomputes metrics from `images` with the same pure functions (`src/eval/metrics.js`), so `images` is the source of truth. Replace `src/data/eval_results.json` with the downloaded file.
+
+---
+
+# Review pass (Opus tester), 28 Nov
+
+Changed (all tested, see `npm test`):
+- Failure A works without a key (file is validated before the key check). Failure B on a recorded demo case now abstains, and Retry turns the switch off and replays that case (before, Retry in demo mode only sent you back to the photo screen).
+- Result screen: the outcome banner is the first thing on the page; replay / simulated / refused-file notices sit directly under it.
+- Benchmark runner: network, timeout, rate-limit and photo-download failures are marked `failed` (retryable with "Retry failed calls") and left out of the metrics (`metrics.*.excluded`), instead of being counted as model errors. Photo download falls back from `fetch` to `<img crossorigin>` + canvas. After the client's own 429 retries the runner waits 30 s and 60 s, then pauses itself with a notice (the call stays pending). GBIF unreachable -> pauses, Resume retries discovery. Resume pressed during the last in-flight call no longer gets lost.
+- GBIF synonyms: occurrences are searched under the accepted taxon; each image records `acceptedName` and `names` (checklist name, accepted name, GBIF synonyms). Checklist condition compares with the checklist name; open condition accepts any of `names` (binomial, case-insensitive).
+- Resume after reload: progress autosaves to localStorage key `rasr.benchmark.v1` (no key, no photo bytes; tested). "Clear saved progress" removes it.
+- 3D: Three.js is a lazy chunk loaded at idle (first-load JS ~76 kB instead of ~630 kB). Phones / low-power devices: pixel ratio <= 1.5, no MSAA, fewer segments, half-size texture, no clearcoat/sheen, 30 fps cap.
+- Mobile: hero shorter on phones so both bitten answers fit in a 640 px tall screen; metrics show as one card per region under 700 px; charts readable at 390 px; brand link 44 px.
+- Copy: removed "refused safely"; `src/ui/copy.test.js` scans all UI files, index.html and species.json for safe/harmless and checks the first aid against WHO Box 1.
+
+Format additions: `eval_results.json` `counts.calls_failed`, `counts.calls_pending`, `data.names`, `data.gbif_names`; image `acceptedName`, `names`; `metrics.<group>.excluded {open, checklist, repeat}`; `complete` is true only when every call is `done`. Runner call status: `pending | done | failed`.

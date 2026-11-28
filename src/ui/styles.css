@@ -720,6 +720,7 @@ select:focus-visible {
   align-items: baseline;
   flex-wrap: wrap;
   gap: var(--s-2);
+  margin-bottom: var(--s-4);
 }
 .firstaid__cols {
   display: grid;
@@ -986,6 +987,13 @@ select:focus-visible {
   .header-meta .btn {
     padding: 0 var(--s-3);
     font-size: var(--fs-sm);
+    line-height: 1.15;
+  }
+  .header-meta {
+    gap: var(--s-2);
+  }
+  .header-meta .chip {
+    padding: 0 var(--s-2);
   }
   .brand__text {
     position: absolute;
@@ -996,6 +1004,15 @@ select:focus-visible {
   }
   .site-header {
     gap: var(--s-2);
+  }
+  /* phones: keep the bitten question and both answers inside the first screen, even at 640 px tall */
+  .hero {
+    grid-template-rows: minmax(140px, 22vh) auto;
+  }
+  .brand {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
   }
 }
 
@@ -1092,6 +1109,54 @@ select:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--s-5);
 }
+.chart {
+  margin: 0;
+}
+.chart svg {
+  max-width: 560px;
+}
+.eval-cards {
+  display: none;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.eval-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+}
+.eval-card h3 {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-md);
+}
+.eval-card dl {
+  margin: 0;
+}
+.eval-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+.eval-card dt {
+  color: var(--text-muted);
+}
+.eval-card dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .table-wrap--metrics {
+    display: none;
+  }
+  .eval-cards {
+    display: grid;
+  }
+}
 .chart h3 {
   font-size: var(--fs-md);
   margin: 0 0 var(--s-2);
@@ -1103,7 +1168,7 @@ select:focus-visible {
 }
 .chart text {
   fill: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-family: var(--font-body);
 }
 .chart .muted {

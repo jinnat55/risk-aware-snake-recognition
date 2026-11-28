@@ -6,8 +6,18 @@ import { buildEvalResults, suggestDemoCases } from '../../eval/results.js';
 import { THROTTLE_MS } from '../../eval/config.js';
 import { fullReport } from '../components/evalView.js';
 import { DEFAULT_MODEL } from '../../engine/gemini.js';
+import { saveProgress, loadProgress, clearProgress } from '../../eval/persist.js';
 
 let runner = null; // lives in memory for the whole page session
+let restored = false; // true when the state came from this browser's autosave
+
+// Warn before closing the tab mid-run (progress is autosaved, but the in-flight call is lost).
+window.addEventListener('beforeunload', (e) => {
+  if (runner && (runner.state.status === 'running' || runner.state.status === 'discovering')) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
 
 function download(name, obj) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }));
@@ -30,7 +40,9 @@ export function render(el) {
         <div class="notice"><p>For each of the 30 test species (10 per region) it looks up up to 2 CC-licensed iNaturalist photos on GBIF
           (sorted by GBIF key, distinct observers), then asks the model twice per photo (open question and regional checklist) at temperature 0,
           one call at least ${THROTTLE_MS / 1000} s after the previous one, plus a repeat run on 6 photos. Your key stays in this tab's memory.
-          Free-tier Gemini may use prompts. Nothing is stored by us.</p></div>
+          Free-tier Gemini may use prompts. Nothing is sent to us. Progress (model answers and photo credits, never your key or the photos)
+          is saved in this browser so a reload can resume; “Clear saved progress” removes it.</p></div>
+        <p class="notice notice--warn" data-restored hidden>Restored saved progress from this browser. Enter your key and press Resume.</p>
 
         <section class="panel keypanel" aria-labelledby="bk-h">
           <h2 id="bk-h">Setup</h2>
@@ -51,6 +63,12 @@ export function render(el) {
           <h2 id="pr-h">Progress</h2>
           <div class="progress" role="progressbar" aria-label="Benchmark progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span style="width:0%"></span></div>
           <p data-progress role="status">Not started.</p>
+          <p class="notice notice--warn" data-notice hidden></p>
+          <p class="hint" data-failed hidden></p>
+          <div class="screen__actions">
+            <button class="btn btn--ghost" type="button" data-retry-failed hidden>Retry failed calls</button>
+            <button class="btn btn--ghost" type="button" data-clear>Clear saved progress</button>
+          </div>
           <div class="screen__actions">
             <button class="btn btn--ghost" type="button" data-dl-state disabled>Download state (JSON)</button>
             <button class="btn btn--ghost" type="button" data-dl-results disabled>Download eval_results.json</button>
@@ -75,11 +93,21 @@ export function render(el) {
       idle: 'Not started.',
       discovering: `Finding photos on GBIF: ${prog.species.done}/${prog.species.total} species. ${state.current}`,
       running: `Model calls: ${prog.calls.done}/${prog.calls.total}. ${state.current}. About ${Math.ceil(prog.etaSeconds / 60)} min left.`,
-      paused: `Paused. Species ${prog.species.done}/${prog.species.total}, calls ${prog.calls.done}/${prog.calls.total}. Press Start to resume.`,
-      done: `Finished: ${prog.calls.done} calls on ${state.images.length} photos. Results below.`,
+      paused: `Paused. Species ${prog.species.done}/${prog.species.total}, calls ${prog.calls.done}/${prog.calls.total}. Press Resume to continue.`,
+      done: `Finished: ${prog.calls.done} calls on ${state.images.length} photos${prog.calls.failed ? `, ${prog.calls.failed} failed` : ''}. Results below.`,
     }[state.status];
-    $('[data-progress]').textContent = text;
     const active = state.status === 'discovering' || state.status === 'running';
+    $('[data-progress]').textContent = text;
+    const notice = $('[data-notice]');
+    notice.textContent = state.notice || '';
+    notice.hidden = !state.notice;
+    const failedEl = $('[data-failed]');
+    failedEl.hidden = !prog.calls.failed;
+    failedEl.textContent = prog.calls.failed
+      ? `${prog.calls.failed} calls failed for network, timeout or photo-download reasons (for example the photo host refused the download). They are left out of the numbers, not counted as model errors. You can retry them.`
+      : '';
+    $('[data-retry-failed]').hidden = !(prog.calls.failed && !active);
+    if (state.status !== 'idle') saveProgress(state);
     $('[data-pause]').disabled = !active;
     $('[data-start]').disabled = active || state.status === 'done';
     $('[data-start]').textContent = state.status === 'paused' ? 'Resume' : 'Start';
@@ -122,6 +150,27 @@ export function render(el) {
     });
   });
   $('[data-pause]').addEventListener('click', () => runner?.pause());
+  $('[data-retry-failed]').addEventListener('click', () => {
+    if (!store.get().apiKey) {
+      err.textContent = 'Enter your Gemini API key first.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    ensureRunner();
+    lastStatus = '';
+    runner.retryFailed().catch((e) => {
+      err.textContent = `Stopped: ${e.message}`;
+      err.hidden = false;
+    });
+  });
+  $('[data-clear]').addEventListener('click', () => {
+    if (runner && (runner.state.status === 'running' || runner.state.status === 'discovering')) runner.pause();
+    clearProgress();
+    runner = null;
+    restored = false;
+    render(el);
+  });
   $('[data-dl-state]').addEventListener('click', () => download('benchmark_state.json', runner.snapshot()));
   $('[data-dl-results]').addEventListener('click', () => download('eval_results.json', buildEvalResults(runner.state, checklist)));
   $('[data-dl-demo]').addEventListener('click', () => download('demo_cases_draft.json', suggestDemoCases(buildEvalResults(runner.state, checklist), checklist)));
@@ -135,6 +184,22 @@ export function render(el) {
       err.hidden = false;
     }
   });
+  if (!runner) {
+    const saved = loadProgress();
+    if (saved) {
+      try {
+        runner = new BenchmarkRunner({ apiKey: '', model: saved.model || DEFAULT_MODEL, checklist, onUpdate: () => {} });
+        runner.load(saved);
+        store.set({ model: runner.model });
+        $('[data-model]').value = runner.model;
+        restored = true;
+      } catch {
+        clearProgress();
+        runner = null;
+      }
+    }
+  }
+  $('[data-restored]').hidden = !(restored && runner && runner.state.status !== 'done');
   if (runner) {
     runner.onUpdate = paint;
     lastStatus = '';

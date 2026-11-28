@@ -7,7 +7,8 @@ import { STATES } from '../engine/decision.js';
 /** state.images + state.calls -> images with runs. */
 export function assembleImages(state) {
   return state.images.map((img) => {
-    const mine = state.calls.filter((c) => c.imageId === img.id && c.status === 'done');
+    // done calls, plus failed ones (photo download, network...) so the per-photo table can show them; metrics skip failures.
+    const mine = state.calls.filter((c) => c.imageId === img.id && (c.status === 'done' || c.status === 'failed'));
     const pick = (cond) => mine.find((c) => c.condition === cond)?.result ?? null;
     return { ...img, runs: { open: pick('open'), checklist: pick('checklist'), repeat: pick('repeat') } };
   });
@@ -21,7 +22,7 @@ export function buildEvalResults(state, checklist, now = new Date()) {
   const calls = state.calls ?? [];
   return {
     schema: SCHEMA_VERSION,
-    complete: state.status === 'done',
+    complete: state.status === 'done' && !calls.some((c) => c.status !== 'done'),
     generatedAt: now.toISOString(),
     startedAt: state.startedAt ?? null,
     model: { id: state.model, versions, temperature: 0, maxImagePx: MAX_IMAGE_PX },
@@ -33,7 +34,9 @@ export function buildEvalResults(state, checklist, now = new Date()) {
       source: 'iNaturalist research-grade observations via GBIF (inaturalist-open-data, medium size)',
       datasetKey: INAT_DATASET_KEY,
       countries: REGION_COUNTRIES,
-      selection: `GBIF occurrence search (limit ${OCCURRENCE_LIMIT}), sorted by GBIF key, first ${IMAGES_PER_SPECIES} with distinct observers`,
+      selection: `GBIF occurrence search under the accepted taxon (limit ${OCCURRENCE_LIMIT}), sorted by GBIF key, first ${IMAGES_PER_SPECIES} with distinct observers`,
+      names: 'Checklist condition: answer must equal the checklist name. Open condition: checklist name, GBIF accepted name or any GBIF synonym counts (binomial, case-insensitive).',
+      gbif_names: (state.species ?? []).filter((s) => s.gbif).map((s) => ({ species: s.species, ...s.gbif })),
       throttleMs: THROTTLE_MS,
       species_without_images: (state.species ?? []).filter((s) => !s.images?.length).map((s) => ({ region: s.region, species: s.species, error: s.error ?? null })),
     },
@@ -41,7 +44,9 @@ export function buildEvalResults(state, checklist, now = new Date()) {
       images: images.length,
       species: new Set(images.map((i) => i.species)).size,
       calls: calls.filter((c) => c.status === 'done').length,
-      calls_with_error: calls.filter((c) => c.status === 'done' && c.result?.error).length,
+      calls_with_error: calls.filter((c) => c.status === 'done' && c.result?.error).length, // model answered but unreadable
+      calls_failed: calls.filter((c) => c.status === 'failed').length, // network / timeout / photo download: excluded from metrics
+      calls_pending: calls.filter((c) => c.status === 'pending').length,
     },
     metrics: computeMetrics(images, checklist),
     images,

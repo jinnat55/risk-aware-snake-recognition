@@ -1,5 +1,5 @@
 import { html, mount } from '../dom.js';
-import { createSnake } from '../../three/snake.js';
+import { mountSnake } from '../../three/lazy.js';
 
 /** Step 1: the first question. "Yes" goes straight to static emergency guidance. */
 export function render(el, { go }) {
@@ -33,7 +33,7 @@ export function render(el, { go }) {
   el.querySelector('[data-yes]').addEventListener('click', () => go('emergency'));
   el.querySelector('[data-no]').addEventListener('click', () => go('region'));
 
-  const snake = createSnake(el.querySelector('[data-snake-slot]'), {
+  const snake = mountSnake(el.querySelector('[data-snake-slot]'), {
     variant: 'hero',
     label: 'Animated 3D illustration of a snake. Decorative.',
   });

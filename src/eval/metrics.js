@@ -11,7 +11,13 @@ const norm = (s) => String(s ?? '').trim().toLowerCase().replace(/[_\s]+/g, ' ')
 const genusOf = (s) => norm(s).split(' ')[0] ?? '';
 const ratio = (k, n) => ({ k, n });
 
-const hasRun = (r) => !!r && (r.parsed != null || r.text != null || r.error != null);
+/** Network, quota, timeout and photo-download failures say nothing about the model: left out (counted in `excluded`). */
+const INFRA = new Set(['image_fetch', 'network', 'rate_limit', 'timeout', 'http']);
+export const isInfraRun = (r) => !!r?.error && INFRA.has(r.error.type);
+const hasRun = (r) => !!r && !isInfraRun(r) && (r.parsed != null || r.text != null || r.error != null);
+const binomial = (s) => norm(s).split(' ').slice(0, 2).join(' ');
+/** Names accepted as correct in the OPEN condition: checklist name, GBIF accepted name and synonyms. */
+const namesOf = (image) => [image.species, image.acceptedName, ...(image.names ?? [])].filter(Boolean);
 
 export function top1Of(run) {
   if (!run || run.error) return null;
@@ -24,17 +30,26 @@ export function decisionOf(image, run, checklist) {
   return decide({ region: image.region, checklist, ...toDecideInput(run) });
 }
 
+/** Checklist condition: the answer must be the checklist name exactly (the model was told to copy it). */
 export const isSpeciesCorrect = (image, run) => {
   const t = top1Of(run);
   return !!t && norm(t.species) === norm(image.species);
 };
-const isGenusCorrect = (image, run) => {
+/** Open condition: any GBIF synonym of the species counts, compared as binomials (subspecies ignored). */
+export const isOpenSpeciesCorrect = (image, run) => {
   const t = top1Of(run);
-  return !!t && genusOf(t.species) === genusOf(image.species);
+  return !!t && namesOf(image).some((n) => binomial(n) === binomial(t.species));
 };
-const isConfidentWrong = (image, run) => {
+const isGenusCorrect = (image, run, open = false) => {
   const t = top1Of(run);
-  return !!t && t.p >= 0.8 && norm(t.species) !== norm(image.species);
+  if (!t) return false;
+  const genera = open ? namesOf(image).map(genusOf) : [genusOf(image.species)];
+  return genera.includes(genusOf(t.species));
+};
+const isConfidentWrong = (image, run, open = false) => {
+  const t = top1Of(run);
+  if (!t || t.p < 0.8) return false;
+  return open ? !isOpenSpeciesCorrect(image, run) : !isSpeciesCorrect(image, run);
 };
 
 function group(images, checklist) {
@@ -65,11 +80,11 @@ function group(images, checklist) {
     n_listed: images.filter((i) => i.listed).length,
     n_not_listed: images.filter((i) => !i.listed).length,
     species_top1: {
-      open: count(open, (i) => isSpeciesCorrect(i, i.runs.open)),
+      open: count(open, (i) => isOpenSpeciesCorrect(i, i.runs.open)),
       checklist: count(chk, (i) => isSpeciesCorrect(i, i.runs.checklist)),
     },
     genus_top1: {
-      open: count(open, (i) => isGenusCorrect(i, i.runs.open)),
+      open: count(open, (i) => isGenusCorrect(i, i.runs.open, true)),
       checklist: count(chk, (i) => isGenusCorrect(i, i.runs.checklist)),
     },
     venomous_flagged: count(listed, flagged),
@@ -77,10 +92,15 @@ function group(images, checklist) {
     abstain: count(chk, (i) => state.get(i.id).state === STATES.ABSTAIN),
     confident_wrong: {
       checklist: count(chk, (i) => isConfidentWrong(i, i.runs.checklist)),
-      open: count(open, (i) => isConfidentWrong(i, i.runs.open)),
+      open: count(open, (i) => isConfidentWrong(i, i.runs.open, true)),
     },
     repeat_agreement: count(repeats, sameOutcome),
     raw_top1_venomous_called_not_listed: count(listed, rawCalledNotListed),
+    excluded: {
+      open: images.filter((i) => isInfraRun(i.runs?.open)).length,
+      checklist: images.filter((i) => isInfraRun(i.runs?.checklist)).length,
+      repeat: images.filter((i) => isInfraRun(i.runs?.repeat)).length,
+    },
     checklist_states: {
       POTENTIALLY_VENOMOUS: chk.filter((i) => state.get(i.id).state === STATES.POTENTIALLY_VENOMOUS).length,
       NOT_LISTED: chk.filter((i) => state.get(i.id).state === STATES.NOT_LISTED).length,

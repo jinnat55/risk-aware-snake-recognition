@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1210" />
+    <meta
+      name="description"
+      content="A research demo that decides when an AI should refuse to identify a snake. Not a medical device."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Risk-Aware Snake Recognition (research demo, not a medical device)</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#bitten" aria-label="Risk-Aware Snake Recognition, start">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 23c4 0 4-6 9-6s5 6 9 6 4-9 0-11" fill="none" stroke="#2fbf71" stroke-width="3.4" stroke-linecap="round" />
+          <circle cx="23.4" cy="9.6" r="3.6" fill="#2fbf71" />
+          <path d="M26.6 8.2l3 -1.4M26.6 8.2l2.6 1.6" stroke="#ff3b30" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        <span class="brand__text">Risk-Aware Snake Recognition<small>Knows when to say “I can't tell”</small></span>
+      </a>
+      <div class="header-meta">
+        <span class="chip chip--mode chip--demo chip--hide-sm" id="mode-chip" aria-live="polite">Demo mode: recorded outputs</span>
+        <span class="chip chip--warn">Not a medical device</span>
+        <a class="btn btn--danger" href="#emergency">Someone bitten?</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Steps">
+        <ol class="stepper" id="stepper">
+          <li><a href="#bitten" data-step="bitten">Bitten?</a></li>
+          <li><a href="#region" data-step="region">Region</a></li>
+          <li><a href="#photo" data-step="photo">Photo</a></li>
+          <li><a href="#result" data-step="result">Result</a></li>
+          <li class="stepper__divider" role="presentation"></li>
+          <li><a href="#evaluation" data-step="evaluation">Evaluation</a></li>
+          <li><a href="#about" data-step="about">About</a></li>
+        </ol>
+        <p class="sidebar__note">
+          Never go closer to a snake to take a photo. Use a photo someone already took from a distance.
+        </p>
+      </nav>
+
+      <main class="main" id="main" tabindex="-1">
+        <noscript>
+          <p>This tool needs JavaScript. If someone has been bitten: keep still, remove rings and tight items,
+            and go to the nearest health facility now. Do not cut, suck or use a tight tourniquet.</p>
+        </noscript>
+      </main>
+
+      <footer class="site-footer">
+        <p class="footer__disclaimer">
+          Research demo. Not a medical device and not a diagnosis. Any snakebite is a medical emergency:
+          go to the nearest health facility. First aid text on this site is static WHO guidance, not AI output.
+        </p>
+        <div>
+          <h2>Sources</h2>
+          <p><a href="https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment" rel="noopener" target="_blank">WHO snakebite treatment and first aid</a></p>
+          <p><a href="https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming" rel="noopener" target="_blank">WHO snakebite fact sheet</a></p>
+          <p><a href="https://snbdatainfo.who.int/" rel="noopener" target="_blank">WHO Snakebite Information and Data Platform</a></p>
+        </div>
+        <div>
+          <h2>Privacy</h2>
+          <p>We do not store your photos. There is no server. In live mode the photo goes straight from your browser to Google's Gemini API with your own key. Free-tier Gemini may use prompts to improve Google products.</p>
+        </div>
+        <div>
+          <h2>Credits and license</h2>
+          <p>Code under the MIT License. Evaluation photos: iNaturalist observers via GBIF, CC-licensed, credited in the repository.</p>
+          <p>Built with Gemini API, Three.js and Vite. Developed with AI assistance (Claude), reviewed by a human.</p>
+        </div>
+      </footer>
+    </div>
+
+    <div class="sr-only" aria-live="assertive" id="announcer"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

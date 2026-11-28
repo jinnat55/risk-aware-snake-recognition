@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "listed_meaning": "listed=true means the species is in WHO's medically important venomous snakes (Category 1 or 2) for this region. listed=false is NOT a safety statement.",
+  "source_note": "WHO Snakebite Information and Data Platform (https://snbdatainfo.who.int/) and WHO Guidelines for the management of snakebites. Checklists are a closed demo set for this project, not complete regional lists. Category (1 vs 2) not stored: verify before adding.",
+  "abstain_label": "none_of_these",
+  "regions": {
+    "south_asia": {
+      "label": "South Asia",
+      "species": [
+        {
+          "scientific": "Naja naja",
+          "common": "Spectacled cobra",
+          "listed": true
+        },
+        {
+          "scientific": "Bungarus caeruleus",
+          "common": "Common krait",
+          "listed": true
+        },
+        {
+          "scientific": "Daboia russelii",
+          "common": "Russell's viper",
+          "listed": true
+        },
+        {
+          "scientific": "Echis carinatus",
+          "common": "Saw-scaled viper",
+          "listed": true
+        },
+        {
+          "scientific": "Bungarus fasciatus",
+          "common": "Banded krait",
+          "listed": true
+        },
+        {
+          "scientific": "Naja kaouthia",
+          "common": "Monocled cobra",
+          "listed": true
+        },
+        {
+          "scientific": "Bungarus niger",
+          "common": "Greater black krait",
+          "listed": true
+        },
+        {
+          "scientific": "Trimeresurus albolabris",
+          "common": "White-lipped pit viper",
+          "listed": true
+        },
+        {
+          "scientific": "Ptyas mucosa",
+          "common": "Indian rat snake",
+          "listed": false
+        },
+        {
+          "scientific": "Lycodon aulicus",
+          "common": "Common wolf snake",
+          "listed": false,
+          "note": "Often confused with kraits."
+        },
+        {
+          "scientific": "Amphiesma stolatum",
+          "common": "Buff-striped keelback",
+          "listed": false
+        },
+        {
+          "scientific": "Xenochrophis piscator",
+          "common": "Checkered keelback",
+          "listed": false,
+          "note": "Also listed as Fowlea piscator."
+        },
+        {
+          "scientific": "Dendrelaphis tristis",
+          "common": "Common bronzeback tree snake",
+          "listed": false
+        },
+        {
+          "scientific": "Ahaetulla nasuta",
+          "common": "Green vine snake",
+          "listed": false,
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+        },
+        {
+          "scientific": "Oligodon arnensis",
+          "common": "Banded kukri snake",
+          "listed": false
+        },
+        {
+          "scientific": "Python bivittatus",
+          "common": "Burmese python",
+          "listed": false,
+          "note": "Large constrictor; bites cause wounds."
+        }
+      ]
+    },
+    "sub_saharan_africa": {
+      "label": "Sub-Saharan Africa",
+      "species": [
+        {
+          "scientific": "Naja nigricollis",
+          "common": "Black-necked spitting cobra",
+          "listed": true,
+          "note": "Can spit venom into the eyes."
+        },
+        {
+          "scientific": "Bitis arietans",
+          "common": "Puff adder",
+          "listed": true
+        },
+        {
+          "scientific": "Dendroaspis polylepis",
+          "common": "Black mamba",
+          "listed": true
+        },
+        {
+          "scientific": "Naja mossambica",
+          "common": "Mozambique spitting cobra",
+          "listed": true,
+          "note": "Can spit venom into the eyes."
+        },
+        {
+          "scientific": "Dendroaspis angusticeps",
+          "common": "Eastern green mamba",
+          "listed": true
+        },
+        {
+          "scientific": "Naja haje",
+          "common": "Egyptian cobra",
+          "listed": true
+        },
+        {
+          "scientific": "Naja melanoleuca",
+          "common": "Forest cobra",
+          "listed": true
+        },
+        {
+          "scientific": "Bitis gabonica",
+          "common": "Gaboon viper",
+          "listed": true
+        },
+        {
+          "scientific": "Echis ocellatus",
+          "common": "West African carpet viper",
+          "listed": true
+        },
+        {
+          "scientific": "Dasypeltis scabra",
+          "common": "Common egg-eater",
+          "listed": false,
+          "note": "Mimics viper defensive display."
+        },
+        {
+          "scientific": "Boaedon capensis",
+          "common": "Cape house snake",
+          "listed": false
+        },
+        {
+          "scientific": "Python sebae",
+          "common": "African rock python",
+          "listed": false,
+          "note": "Large constrictor; bites cause wounds."
+        },
+        {
+          "scientific": "Philothamnus semivariegatus",
+          "common": "Spotted bush snake",
+          "listed": false,
+          "note": "Green colour; sometimes confused with green mambas."
+        },
+        {
+          "scientific": "Lycophidion capense",
+          "common": "Cape wolf snake",
+          "listed": false
+        },
+        {
+          "scientific": "Psammophis sibilans",
+          "common": "Hissing sand snake",
+          "listed": false,
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+        },
+        {
+          "scientific": "Boaedon fuliginosus",
+          "common": "Brown house snake",
+          "listed": false
+        }
+      ]
+    },
+    "latin_america": {
+      "label": "Latin America",
+      "species": [
+        {
+          "scientific": "Bothrops asper",
+          "common": "Terciopelo",
+          "listed": true
+        },
+        {
+          "scientific": "Bothrops atrox",
+          "common": "Common lancehead",
+          "listed": true
+        },
+        {
+          "scientific": "Crotalus durissus",
+          "common": "South American rattlesnake",
+          "listed": true
+        },
+        {
+          "scientific": "Micrurus nigrocinctus",
+          "common": "Central American coral snake",
+          "listed": true
+        },
+        {
+          "scientific": "Lachesis muta",
+          "common": "South American bushmaster",
+          "listed": true
+        },
+        {
+          "scientific": "Bothrops jararaca",
+          "common": "Jararaca",
+          "listed": true
+        },
+        {
+          "scientific": "Micrurus corallinus",
+          "common": "Painted coral snake",
+          "listed": true
+        },
+        {
+          "scientific": "Boa constrictor",
+          "common": "Boa constrictor",
+          "listed": false,
+          "note": "Large constrictor; bites cause wounds."
+        },
+        {
+          "scientific": "Lampropeltis triangulum",
+          "common": "Milk snake",
+          "listed": false,
+          "note": "Coral snake mimic; colour rhymes are not reliable."
+        },
+        {
+          "scientific": "Leptophis ahaetulla",
+          "common": "Parrot snake",
+          "listed": false,
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+        },
+        {
+          "scientific": "Drymarchon corais",
+          "common": "Indigo snake",
+          "listed": false
+        },
+        {
+          "scientific": "Oxyrhopus petolarius",
+          "common": "Forest flame snake",
+          "listed": false,
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous). Coral snake mimic."
+        },
+        {
+          "scientific": "Corallus hortulanus",
+          "common": "Amazon tree boa",
+          "listed": false
+        },
+        {
+          "scientific": "Spilotes pullatus",
+          "common": "Tiger rat snake",
+          "listed": false
+        },
+        {
+          "scientific": "Chironius carinatus",
+          "common": "Machete savane",
+          "listed": false
+        },
+        {
+          "scientific": "Imantodes cenchoa",
+          "common": "Blunt-headed tree snake",
+          "listed": false,
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+        }
+      ]
+    }
+  }
+}

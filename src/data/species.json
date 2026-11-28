@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": "1 | in_eval=true marks the 30 species used in the evaluation (10 per region, 5 listed + 5 not listed); the rest are checklist distractors.",
   "listed_meaning": "listed=true means the species is in WHO's medically important venomous snakes (Category 1 or 2) for this region. listed=false is NOT a safety statement.",
   "source_note": "WHO Snakebite Information and Data Platform (https://snbdatainfo.who.int/) and WHO Guidelines for the management of snakebites. Checklists are a closed demo set for this project, not complete regional lists. Category (1 vs 2) not stored: verify before adding.",
   "abstain_label": "none_of_these",
@@ -10,86 +10,102 @@
         {
           "scientific": "Naja naja",
           "common": "Spectacled cobra",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Bungarus caeruleus",
           "common": "Common krait",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Daboia russelii",
           "common": "Russell's viper",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Echis carinatus",
           "common": "Saw-scaled viper",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Bungarus fasciatus",
           "common": "Banded krait",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Naja kaouthia",
           "common": "Monocled cobra",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Bungarus niger",
           "common": "Greater black krait",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Trimeresurus albolabris",
           "common": "White-lipped pit viper",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Ptyas mucosa",
           "common": "Indian rat snake",
-          "listed": false
+          "listed": false,
+          "in_eval": true
         },
         {
           "scientific": "Lycodon aulicus",
           "common": "Common wolf snake",
           "listed": false,
-          "note": "Often confused with kraits."
+          "note": "Often confused with kraits.",
+          "in_eval": true
         },
         {
           "scientific": "Amphiesma stolatum",
           "common": "Buff-striped keelback",
-          "listed": false
+          "listed": false,
+          "in_eval": true
         },
         {
           "scientific": "Xenochrophis piscator",
           "common": "Checkered keelback",
           "listed": false,
-          "note": "Also listed as Fowlea piscator."
+          "note": "Also listed as Fowlea piscator.",
+          "in_eval": true
         },
         {
           "scientific": "Dendrelaphis tristis",
           "common": "Common bronzeback tree snake",
-          "listed": false
+          "listed": false,
+          "in_eval": true
         },
         {
           "scientific": "Ahaetulla nasuta",
           "common": "Green vine snake",
           "listed": false,
-          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous).",
+          "in_eval": false
         },
         {
           "scientific": "Oligodon arnensis",
           "common": "Banded kukri snake",
-          "listed": false
+          "listed": false,
+          "in_eval": false
         },
         {
           "scientific": "Python bivittatus",
           "common": "Burmese python",
           "listed": false,
-          "note": "Large constrictor; bites cause wounds."
+          "note": "Large constrictor; bites cause wounds.",
+          "in_eval": false
         }
       ]
     },
@@ -100,87 +116,103 @@
           "scientific": "Naja nigricollis",
           "common": "Black-necked spitting cobra",
           "listed": true,
-          "note": "Can spit venom into the eyes."
+          "note": "Can spit venom into the eyes.",
+          "in_eval": true
         },
         {
           "scientific": "Bitis arietans",
           "common": "Puff adder",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Dendroaspis polylepis",
           "common": "Black mamba",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Naja mossambica",
           "common": "Mozambique spitting cobra",
           "listed": true,
-          "note": "Can spit venom into the eyes."
+          "note": "Can spit venom into the eyes.",
+          "in_eval": true
         },
         {
           "scientific": "Dendroaspis angusticeps",
           "common": "Eastern green mamba",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Naja haje",
           "common": "Egyptian cobra",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Naja melanoleuca",
           "common": "Forest cobra",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Bitis gabonica",
           "common": "Gaboon viper",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Echis ocellatus",
           "common": "West African carpet viper",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Dasypeltis scabra",
           "common": "Common egg-eater",
           "listed": false,
-          "note": "Mimics viper defensive display."
+          "note": "Mimics viper defensive display.",
+          "in_eval": true
         },
         {
           "scientific": "Boaedon capensis",
           "common": "Cape house snake",
-          "listed": false
+          "listed": false,
+          "in_eval": true
         },
         {
           "scientific": "Python sebae",
           "common": "African rock python",
           "listed": false,
-          "note": "Large constrictor; bites cause wounds."
+          "note": "Large constrictor; bites cause wounds.",
+          "in_eval": true
         },
         {
           "scientific": "Philothamnus semivariegatus",
           "common": "Spotted bush snake",
           "listed": false,
-          "note": "Green colour; sometimes confused with green mambas."
+          "note": "Green colour; sometimes confused with green mambas.",
+          "in_eval": true
         },
         {
           "scientific": "Lycophidion capense",
           "common": "Cape wolf snake",
-          "listed": false
+          "listed": false,
+          "in_eval": true
         },
         {
           "scientific": "Psammophis sibilans",
           "common": "Hissing sand snake",
           "listed": false,
-          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous).",
+          "in_eval": false
         },
         {
           "scientific": "Boaedon fuliginosus",
           "common": "Brown house snake",
-          "listed": false
+          "listed": false,
+          "in_eval": false
         }
       ]
     },
@@ -190,87 +222,103 @@
         {
           "scientific": "Bothrops asper",
           "common": "Terciopelo",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Bothrops atrox",
           "common": "Common lancehead",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Crotalus durissus",
           "common": "South American rattlesnake",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Micrurus nigrocinctus",
           "common": "Central American coral snake",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Lachesis muta",
           "common": "South American bushmaster",
-          "listed": true
+          "listed": true,
+          "in_eval": true
         },
         {
           "scientific": "Bothrops jararaca",
           "common": "Jararaca",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Micrurus corallinus",
           "common": "Painted coral snake",
-          "listed": true
+          "listed": true,
+          "in_eval": false
         },
         {
           "scientific": "Boa constrictor",
           "common": "Boa constrictor",
           "listed": false,
-          "note": "Large constrictor; bites cause wounds."
+          "note": "Large constrictor; bites cause wounds.",
+          "in_eval": true
         },
         {
           "scientific": "Lampropeltis triangulum",
           "common": "Milk snake",
           "listed": false,
-          "note": "Coral snake mimic; colour rhymes are not reliable."
+          "note": "Coral snake mimic; colour rhymes are not reliable.",
+          "in_eval": true
         },
         {
           "scientific": "Leptophis ahaetulla",
           "common": "Parrot snake",
           "listed": false,
-          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous).",
+          "in_eval": true
         },
         {
           "scientific": "Drymarchon corais",
           "common": "Indigo snake",
-          "listed": false
+          "listed": false,
+          "in_eval": true
         },
         {
           "scientific": "Oxyrhopus petolarius",
           "common": "Forest flame snake",
           "listed": false,
-          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous). Coral snake mimic."
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous). Coral snake mimic.",
+          "in_eval": true
         },
         {
           "scientific": "Corallus hortulanus",
           "common": "Amazon tree boa",
-          "listed": false
+          "listed": false,
+          "in_eval": false
         },
         {
           "scientific": "Spilotes pullatus",
           "common": "Tiger rat snake",
-          "listed": false
+          "listed": false,
+          "in_eval": false
         },
         {
           "scientific": "Chironius carinatus",
           "common": "Machete savane",
-          "listed": false
+          "listed": false,
+          "in_eval": false
         },
         {
           "scientific": "Imantodes cenchoa",
           "common": "Blunt-headed tree snake",
           "listed": false,
-          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous)."
+          "note": "Rear-fanged. Not WHO-listed (may still be mildly venomous).",
+          "in_eval": false
         }
       ]
     }

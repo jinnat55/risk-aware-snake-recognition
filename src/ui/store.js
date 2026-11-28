@@ -6,10 +6,13 @@ const state = {
   mode: 'demo', // 'demo' (replay recorded real outputs) | 'live' (BYOK Gemini)
   region: null, // key of species.json regions
   apiKey: '', // live mode only, never written to storage
-  photo: null, // { file?: File, url: string, source: 'upload' | 'demo', caseId?: string }
+  photo: null, // { file: File, url: string } live mode only
   decision: null, // output of decide()
   meta: null, // { model, modelVersion, latencyMs, recordedAt, replay: boolean }
-  simulate: { timeout: false, malformed: false }, // visible failure toggles (labelled)
+  model: 'gemini-3.8-flash', // live mode model id (shown in the UI)
+  caseId: null, // selected demo case
+  lastRun: null, // { type: 'demo'|'live' } so Retry can re-run
+  simulate: { timeout: false, malformed: false, rate_limit: false }, // visible failure toggles (labelled)
 };
 
 const subs = new Set();

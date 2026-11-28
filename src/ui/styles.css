@@ -1004,3 +1004,146 @@ select:focus-visible {
     border: 3px solid CanvasText;
   }
 }
+
+/* ---------- photo, replay, benchmark, charts ---------- */
+.photo-preview img,
+.result-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+.photo-preview p,
+.result-photo figcaption {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: var(--s-2) 0 0;
+}
+.result-photo {
+  margin: 0 0 var(--s-5);
+}
+.keypanel {
+  margin-top: var(--s-5);
+}
+.privacy-note {
+  font-size: var(--fs-sm);
+  border-left: 4px solid var(--amber);
+  padding-left: var(--s-3);
+  color: var(--text-muted);
+}
+.run-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+.run-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  background: var(--bg-raised);
+}
+.run-card h3 {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.run-card__state {
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  margin: var(--s-1) 0;
+}
+.run-card--abstain {
+  border-color: var(--red);
+}
+.run-card--potentially_venomous {
+  border-color: var(--amber);
+}
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 3px solid var(--line-strong);
+  border-top-color: var(--emerald);
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.progress {
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--emerald);
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s-5);
+}
+.chart h3 {
+  font-size: var(--fs-md);
+  margin: 0 0 var(--s-2);
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart text {
+  fill: var(--text);
+  font-size: 12px;
+  font-family: var(--font-body);
+}
+.chart .muted {
+  fill: var(--text-muted);
+}
+.legend {
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.eval-table--left td,
+.eval-table--left th {
+  text-align: left;
+  white-space: normal;
+}
+details.panel > summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+.credits-list {
+  columns: 2 280px;
+  font-size: var(--fs-sm);
+  padding-left: var(--s-5);
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs);
+}

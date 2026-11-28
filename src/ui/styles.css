@@ -1151,3 +1151,12 @@ details.panel > summary {
 .fill-sky { fill: #6cb6ff; background: #6cb6ff; }
 .fill-amber { fill: var(--amber); background: var(--amber); }
 .chart rect { stroke: none; }
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  .eval-table th,
+  .eval-table td {
+    padding: var(--s-2);
+  }
+}

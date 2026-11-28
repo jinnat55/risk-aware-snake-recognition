@@ -65,3 +65,47 @@ Data contract: screens put `decide()` output in `store.decision` and display inf
 - WHO Category (1 vs 2) is not stored; I did not want to guess per species. `listed` = medically important (either category).
 - Mildly venomous notes: Ahaetulla nasuta, Psammophis sibilans, Leptophis ahaetulla, Oxyrhopus petolarius, Imantodes cenchoa marked rear-fanged. Worth a quick fact-check.
 - Bundle is ~600 kB (three.js). Fine for Pages; could lazy-load the 3D module if first paint matters.
+
+
+---
+
+# Build status (Sonnet build pass)
+
+Done: gemini client (`src/engine/gemini.js`), replay (`src/engine/replay.js`), live + demo + failure A/B + retry (`src/ui/analyze.js`, photo/result screens), benchmark (`src/eval/*`, `#benchmark` screen), evaluation screen, species.json `in_eval`.
+Evaluation set: 30 species (10 per region, 5 WHO-listed + 5 not), up to 2 photos each (56 in the first run). Non-eval species are checklist distractors. WHO Category 1/2 is not stored.
+ABSTAIN interpretation (listed-alternative p >= 0.10 applies to non-top candidates when top-1 is not listed) is confirmed by the user.
+
+## demo_cases.json format (array)
+
+```json
+[{
+  "id": "sa-naja-naja-1-ordinary1",
+  "title": "Naja naja, clear photo",
+  "kind": "ordinary1",            // ordinary1 | ordinary2 | repeat | demanding
+  "region": "south_asia",         // south_asia | sub_saharan_africa | latin_america
+  "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/123/medium.jpg",
+  "credit": "© observer, CC BY-NC 4.0, via iNaturalist (GBIF 123)",
+  "species_truth": "Naja naja",
+  "listed_truth": true,
+  "recorded": { "parsed": {"image_usable": true, "top3": [{"species": "Naja naja", "p": 0.9}]},
+                "modelVersion": "<API modelVersion>", "recordedAt": "2026-11-28T10:00:00Z" }
+}]
+```
+For `kind: "repeat"`, `recorded` is an array of exactly 2 such objects. A record may carry `text` (raw malformed text) or `error` ({type}) instead of `parsed`. The benchmark screen's "Download demo_cases draft" button writes this format (4 cases per region where the data allows).
+
+## eval_results.json format (object)
+
+```json
+{ "schema": 1, "complete": true, "generatedAt": "ISO", "startedAt": "ISO",
+  "model": {"id": "gemini-3.8-flash", "versions": ["<modelVersion>"], "temperature": 0, "maxImagePx": 768},
+  "prompts": {"open": "...", "checklist": "..."},
+  "data": {"source": "...", "datasetKey": "...", "countries": {}, "selection": "...", "throttleMs": 4000, "species_without_images": []},
+  "counts": {"images": 56, "species": 30, "calls": 118, "calls_with_error": 0},
+  "metrics": {"overall": {...}, "south_asia": {...}, "sub_saharan_africa": {...}, "latin_america": {...}},
+  "images": [{ "id": "naja-naja-1", "region": "...", "species": "Naja naja", "genus": "Naja", "listed": true, "repeat": false,
+               "gbifKey": 1, "taxonKey": 2, "observer": "...", "rightsHolder": "...", "license": "CC BY 4.0", "licenseUrl": "...",
+               "inatObsId": "...", "sourceUrl": "...", "occurrenceUrl": "https://www.gbif.org/occurrence/1", "url": ".../medium.jpg",
+               "runs": { "open": RUN, "checklist": RUN, "repeat": RUN|null } }] }
+RUN = {"parsed": object|null, "text": string|null (malformed only), "error": null|{"type","status"}, "modelVersion": "...", "timestamp": "ISO", "attempts": 1}
+```
+`metrics` groups hold {k,n} pairs: species_top1.{open,checklist}, genus_top1.{open,checklist}, venomous_flagged, not_listed_flagged, abstain, confident_wrong.{checklist,open}, repeat_agreement, raw_top1_venomous_called_not_listed, plus checklist_states counts. The Evaluation screen recomputes metrics from `images` with the same pure functions (`src/eval/metrics.js`), so `images` is the source of truth. Replace `src/data/eval_results.json` with the downloaded file.

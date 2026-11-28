@@ -1800,3 +1800,6 @@ body {
   background-color: #8fd3b6;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 18px 36px -16px rgba(0, 0, 0, 0.6);
 }
+
+/* Footer must sit above the sticky sidebar at the bottom of long pages (no text overlap). */
+.site-footer { position: relative; z-index: 20; background: #08211b; border-top: 1px solid rgba(143, 227, 163, 0.18); }

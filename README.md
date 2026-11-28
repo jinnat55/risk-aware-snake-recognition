@@ -2,7 +2,7 @@
 
 A web tool that decides when an AI should refuse to identify a snake.
 
-**Live demo:** https://jinnat55.github.io/risk-aware-snake-recognition/ · **Demo video:** (link added at submission)
+**Live demo:** https://jinnat55.github.io/risk-aware-snake-recognition/ · **Demo video:** https://youtu.be/-EwmyIKC65Q
 
 ## What it is
 

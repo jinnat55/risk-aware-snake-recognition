@@ -96,7 +96,7 @@ export function render(el, { go }) {
     el.querySelector('[data-retry]')?.addEventListener('click', retry);
     const slot = el.querySelector('[data-recoil-slot]');
     if (slot) {
-      snake = mountSnake(slot, { variant: 'compact', label: 'Snake recoiling. Decorative.' });
+      snake = mountSnake(slot, { variant: 'compact', label: 'The small snake calmly slides back behind a leaf. Decorative.' });
       setTimeout(() => snake?.recoil(), 120);
     }
     announce(`${d.label}. ${d.message}`);

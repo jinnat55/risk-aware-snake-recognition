@@ -7,7 +7,7 @@ export function render(el, { go }) {
     el,
     html`
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__stage" data-snake-slot></div>
+        <div class="hero__stage scene-stage" data-snake-slot></div>
         <div class="hero__copy">
           <h1 id="hero-title">Has someone been bitten?</h1>
           <p>If yes, first aid comes first. Photo checks can wait.</p>
@@ -17,13 +17,18 @@ export function render(el, { go }) {
           </div>
         </div>
       </section>
-      <div class="screen">
+      <div class="screen intro">
         <h2>An AI that knows when to say “I can't tell”</h2>
         <p>
           Gemini looks at a photo and proposes species from a regional checklist. Fixed rules in this page's code,
           not the AI, decide what you see. When the evidence is weak, the answer is “Cannot determine”, and you are
           told to treat the snake as potentially venomous.
         </p>
+        <ul class="intro__facts">
+          <li><strong>The AI proposes</strong><span>Gemini picks likely species from the region's checklist, with scores.</span></li>
+          <li><strong>Rules decide</strong><span>Fixed thresholds in this page's code choose the outcome, not the model.</span></li>
+          <li><strong>First aid is static</strong><span>WHO guidance, always shown, never written by AI.</span></li>
+        </ul>
         <p>
           We publish how often it abstains and how often it is wrong, with the limits of a small test.
           <a href="#evaluation">See the evaluation</a>.
@@ -35,7 +40,7 @@ export function render(el, { go }) {
 
   const snake = mountSnake(el.querySelector('[data-snake-slot]'), {
     variant: 'hero',
-    label: 'Animated 3D illustration of a snake. Decorative.',
+    label: 'A small green vine snake resting on a branch in a misty forest at golden hour. Decorative.',
   });
   return () => snake.dispose();
 }

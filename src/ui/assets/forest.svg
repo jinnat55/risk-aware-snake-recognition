@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <g id="all">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dda0"/>
+      <stop offset=".45" stop-color="#b9b98a"/>
+      <stop offset=".8" stop-color="#3f5f48"/>
+      <stop offset="1" stop-color="#173126"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="1220" cy="150" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/>
+      <stop offset=".25" stop-color="#ffd98f" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffd98f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2cf" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#fff2cf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fcb86"/>
+      <stop offset=".6" stop-color="#b9e29c"/>
+      <stop offset="1" stop-color="#d4ecb0"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="mist"><feGaussianBlur stdDeviation="28"/></filter>
+    <path id="leaf" d="M0 0 C -26 -30 -24 -84 0 -120 C 24 -84 26 -30 0 0 Z"/>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+  <g fill="#5f7f62" opacity=".55" filter="url(#soft)">
+    <path d="M140 0h40l18 900h-70zM420 0h28l12 900h-52zM760 0h34l10 900h-60zM1040 0h26l14 900h-50zM1420 0h40l16 900h-70z"/>
+  </g>
+  <g fill="url(#shaft)">
+    <path d="M1180 0h90L900 900H700z"/>
+    <path d="M1330 0h50L1150 900h-80z"/>
+    <path d="M980 0h40L640 900h-70z" opacity=".7"/>
+  </g>
+  <g fill="#2a4a3a" opacity=".8">
+    <path d="M260 0h56l-6 900h-70zM1250 0h44l8 900h-64z"/>
+  </g>
+  <g fill="#e8e4c4" opacity=".28" filter="url(#mist)">
+    <ellipse cx="500" cy="640" rx="520" ry="70"/>
+    <ellipse cx="1200" cy="700" rx="480" ry="60"/>
+  </g>
+  <g transform="translate(0 -110)">
+  <path d="M-20 520 C 400 470 900 470 1620 400" fill="none" stroke="#4f3b27" stroke-width="26" stroke-linecap="round"/>
+  <path d="M-20 512 C 400 462 900 462 1620 392" fill="none" stroke="#7a6142" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <g fill="#3f7a46">
+    <use href="#leaf" transform="translate(220 500) rotate(-40) scale(1.1)"/>
+    <use href="#leaf" transform="translate(380 492) rotate(160) scale(.9)" fill="#2e6340"/>
+    <use href="#leaf" transform="translate(560 480) rotate(20)" fill="#6fa25a"/>
+    <use href="#leaf" transform="translate(1060 452) rotate(-15) scale(1.05)" fill="#5c9450"/>
+    <use href="#leaf" transform="translate(1200 440) rotate(150) scale(.9)"/>
+    <use href="#leaf" transform="translate(1380 420) rotate(35) scale(1.1)" fill="#2e6340"/>
+  </g>
+  <g fill="none" stroke="url(#snake)" stroke-linecap="round">
+    <path d="M610 520 C 630 470 690 470 700 500 C 712 540 760 540 772 500 C 784 462 830 462 842 494" stroke-width="13"/>
+    <path d="M842 494 C 870 470 930 470 980 466 C 1010 464 1020 450 1038 446" stroke-width="12"/>
+  </g>
+  <ellipse cx="1050" cy="444" rx="20" ry="12" fill="#b4dd98"/>
+  <circle cx="1056" cy="440" r="4.5" fill="#1a2418"/>
+  <circle cx="1057.5" cy="438.5" r="1.4" fill="#fff"/>
+  <use href="#leaf" transform="translate(770 640) rotate(4) scale(1.35)" fill="#2a5e3a"/>
+  <g fill="#fff3c8">
+    <circle cx="300" cy="260" r="3" opacity=".8"/><circle cx="520" cy="180" r="2" opacity=".7"/>
+    <circle cx="880" cy="300" r="2.5" opacity=".8"/><circle cx="1120" cy="240" r="2" opacity=".6"/>
+    <circle cx="1340" cy="320" r="3" opacity=".7"/><circle cx="680" cy="380" r="2" opacity=".6"/>
+  </g>
+  </g>
+  <g fill="#0b1a12" opacity=".85" filter="url(#mist)">
+    <use href="#leaf" transform="translate(40 960) rotate(30) scale(3.4)"/>
+    <use href="#leaf" transform="translate(1600 -40) rotate(-150) scale(3)"/>
+  </g>
+  </g>
+</svg>

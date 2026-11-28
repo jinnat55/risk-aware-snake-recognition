@@ -125,3 +125,13 @@ Changed (all tested, see `npm test`):
 - Copy: removed "refused safely"; `src/ui/copy.test.js` scans all UI files, index.html and species.json for safe/harmless and checks the first aid against WHO Box 1.
 
 Format additions: `eval_results.json` `counts.calls_failed`, `counts.calls_pending`, `data.names`, `data.gbif_names`; image `acceptedName`, `names`; `metrics.<group>.excluded {open, checklist, repeat}`; `complete` is true only when every call is `done`. Runner call status: `pending | done | failed`.
+
+---
+
+# Visual redesign (28 Nov)
+
+- Theme: rainforest at golden hour. Tokens in `src/ui/styles.css` `:root`. Leaf green `--emerald` (#8fe0a2) is still for actions only; gold `--gold` is decorative light and focus, never a signal. ABSTAIN signal red, POTENTIALLY VENOMOUS amber, NOT LISTED grey-steel: unchanged in meaning.
+- Type: system serif stack (Iowan Old Style / Palatino / Georgia) for headings, system sans for body and for outcome labels.
+- `src/three/snake.js` is now a procedural forest scene (backdrop shader, layered foliage, mist, light shafts, pollen/fireflies/glints, drifting leaves) with a small calm vine snake on a branch. Same exports (`createSnake`, `recoil`, `isLowPower`). `recoil()` plays a calm retreat: the head lowers and the snake slides behind a leaf. No tongue, closed mouth. Framing reads `--scene-fx` / `--scene-fy` from the container's CSS.
+- `src/ui/assets/forest.svg` is the poster shown before Three.js loads and the full non-WebGL fallback (`.scene-stage`).
+- Reduced motion: one composed still frame (the ABSTAIN window shows the snake already behind the leaf).

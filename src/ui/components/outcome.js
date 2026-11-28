@@ -37,7 +37,7 @@ export function outcomeBanner(d) {
             </p>`
           : ''}
       </div>
-      ${abstain ? html`<div class="outcome__recoil" data-recoil-slot aria-hidden="true"></div>` : ''}
+      ${abstain ? html`<div class="outcome__recoil scene-stage" data-recoil-slot aria-hidden="true"></div>` : ''}
     </section>`;
 }
 

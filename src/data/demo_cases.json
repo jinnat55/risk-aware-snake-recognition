@@ -1,1 +1,435 @@
-[]
+[
+  {
+    "id": "south_asia-bungarus-caeruleus-1-ordinary1",
+    "title": "Bungarus caeruleus, clear photo",
+    "kind": "ordinary1",
+    "region": "south_asia",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611022614/medium.jpg",
+    "credit": "© Joe John, CC BY-NC 4.0, via iNaturalist (GBIF 6131417577)",
+    "species_truth": "Bungarus caeruleus",
+    "listed_truth": true,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Bungarus caeruleus",
+            "p": 0.6
+          },
+          {
+            "species": "Lycodon aulicus",
+            "p": 0.3
+          },
+          {
+            "species": "Bungarus fasciatus",
+            "p": 0.05
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T14:29:58.643Z"
+    }
+  },
+  {
+    "id": "south_asia-lycodon-aulicus-1-ordinary2",
+    "title": "Lycodon aulicus, clear photo",
+    "kind": "ordinary2",
+    "region": "south_asia",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605604772/medium.jpg",
+    "credit": "© Ashwini Bambale, CC BY-NC 4.0, via iNaturalist (GBIF 5938058486)",
+    "species_truth": "Lycodon aulicus",
+    "listed_truth": false,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Lycodon aulicus",
+            "p": 0.9
+          },
+          {
+            "species": "Oligodon arnensis",
+            "p": 0.05
+          },
+          {
+            "species": "Bungarus caeruleus",
+            "p": 0.02
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T13:46:06.343Z"
+    }
+  },
+  {
+    "id": "south_asia-amphiesma-stolatum-1-repeat",
+    "title": "Amphiesma stolatum, same photo run twice",
+    "kind": "repeat",
+    "region": "south_asia",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608322052/medium.jpg",
+    "credit": "© A. Majalee, CC BY-NC 4.0, via iNaturalist (GBIF 6130508391)",
+    "species_truth": "Amphiesma stolatum",
+    "listed_truth": false,
+    "recorded": [
+      {
+        "parsed": {
+          "image_usable": true,
+          "top3": [
+            {
+              "species": "Oligodon arnensis",
+              "p": 0.6
+            },
+            {
+              "species": "Lycodon aulicus",
+              "p": 0.2
+            },
+            {
+              "species": "none_of_these",
+              "p": 0.1
+            }
+          ]
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "recordedAt": "2026-11-28T14:29:35.921Z"
+      },
+      {
+        "parsed": {
+          "image_usable": true,
+          "top3": [
+            {
+              "species": "Oligodon arnensis",
+              "p": 0.6
+            },
+            {
+              "species": "Lycodon aulicus",
+              "p": 0.2
+            },
+            {
+              "species": "none_of_these",
+              "p": 0.1
+            }
+          ]
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "recordedAt": "2026-11-28T14:29:39.924Z"
+      }
+    ]
+  },
+  {
+    "id": "south_asia-bungarus-caeruleus-2-demanding",
+    "title": "Bungarus caeruleus, hard photo",
+    "kind": "demanding",
+    "region": "south_asia",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613634492/medium.jpg",
+    "credit": "© Deep patel, CC BY-NC 4.0, via iNaturalist (GBIF 6147287245)",
+    "species_truth": "Bungarus caeruleus",
+    "listed_truth": true,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Lycodon aulicus",
+            "p": 0.85
+          },
+          {
+            "species": "Bungarus caeruleus",
+            "p": 0.1
+          },
+          {
+            "species": "Oligodon arnensis",
+            "p": 0.05
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T13:42:04.515Z"
+    }
+  },
+  {
+    "id": "sub_saharan_africa-bitis-arietans-1-ordinary1",
+    "title": "Bitis arietans, clear photo",
+    "kind": "ordinary1",
+    "region": "sub_saharan_africa",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605605465/medium.jpg",
+    "credit": "© Leo Du Toit, CC BY-NC 4.0, via iNaturalist (GBIF 5938063747)",
+    "species_truth": "Bitis arietans",
+    "listed_truth": true,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Bitis arietans",
+            "p": 0.95
+          },
+          {
+            "species": "Bitis gabonica",
+            "p": 0.03
+          },
+          {
+            "species": "none_of_these",
+            "p": 0.02
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T13:48:31.976Z"
+    }
+  },
+  {
+    "id": "sub_saharan_africa-boaedon-capensis-1-ordinary2",
+    "title": "Boaedon capensis, clear photo",
+    "kind": "ordinary2",
+    "region": "sub_saharan_africa",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605168937/medium.jpg",
+    "credit": "© Lee-Anne Sawyer, CC BY-NC 4.0, via iNaturalist (GBIF 5938234049)",
+    "species_truth": "Boaedon capensis",
+    "listed_truth": false,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Boaedon capensis",
+            "p": 0.7
+          },
+          {
+            "species": "Boaedon fuliginosus",
+            "p": 0.2
+          },
+          {
+            "species": "none_of_these",
+            "p": 0.1
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T13:51:12.544Z"
+    }
+  },
+  {
+    "id": "sub_saharan_africa-bitis-arietans-1-repeat",
+    "title": "Bitis arietans, same photo run twice",
+    "kind": "repeat",
+    "region": "sub_saharan_africa",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605605465/medium.jpg",
+    "credit": "© Leo Du Toit, CC BY-NC 4.0, via iNaturalist (GBIF 5938063747)",
+    "species_truth": "Bitis arietans",
+    "listed_truth": true,
+    "recorded": [
+      {
+        "parsed": {
+          "image_usable": true,
+          "top3": [
+            {
+              "species": "Bitis arietans",
+              "p": 0.95
+            },
+            {
+              "species": "Bitis gabonica",
+              "p": 0.03
+            },
+            {
+              "species": "none_of_these",
+              "p": 0.02
+            }
+          ]
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "recordedAt": "2026-11-28T13:48:31.976Z"
+      },
+      {
+        "parsed": {
+          "image_usable": true,
+          "top3": [
+            {
+              "species": "Bitis arietans",
+              "p": 0.95
+            },
+            {
+              "species": "Bitis gabonica",
+              "p": 0.03
+            },
+            {
+              "species": "none_of_these",
+              "p": 0.02
+            }
+          ]
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "recordedAt": "2026-11-28T13:48:41.703Z"
+      }
+    ]
+  },
+  {
+    "id": "sub_saharan_africa-dendroaspis-angusticeps-1-demanding",
+    "title": "Dendroaspis angusticeps, hard photo",
+    "kind": "demanding",
+    "region": "sub_saharan_africa",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462301347/medium.jpeg",
+    "credit": "© Miguel da Fonseca, CC BY-NC-ND 4.0, via iNaturalist (GBIF 5008149709)",
+    "species_truth": "Dendroaspis angusticeps",
+    "listed_truth": true,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "none_of_these",
+            "p": 0.9
+          },
+          {
+            "species": "Philothamnus semivariegatus",
+            "p": 0.05
+          },
+          {
+            "species": "Dendroaspis angusticeps",
+            "p": 0.05
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T13:54:30.529Z"
+    }
+  },
+  {
+    "id": "latin_america-bothrops-asper-1-ordinary1",
+    "title": "Bothrops asper, clear photo",
+    "kind": "ordinary1",
+    "region": "latin_america",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605705967/medium.jpg",
+    "credit": "© bram jansen, CC BY-NC 4.0, via iNaturalist (GBIF 5938175535)",
+    "species_truth": "Bothrops asper",
+    "listed_truth": true,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Bothrops asper",
+            "p": 0.6
+          },
+          {
+            "species": "Bothrops atrox",
+            "p": 0.3
+          },
+          {
+            "species": "Lachesis muta",
+            "p": 0.05
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T14:00:45.389Z"
+    }
+  },
+  {
+    "id": "latin_america-boa-constrictor-1-ordinary2",
+    "title": "Boa constrictor, clear photo",
+    "kind": "ordinary2",
+    "region": "latin_america",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605690714/medium.jpg",
+    "credit": "© @Jonas.Fonseca, CC BY-NC 4.0, via iNaturalist (GBIF 5938061600)",
+    "species_truth": "Boa constrictor",
+    "listed_truth": false,
+    "recorded": {
+      "parsed": {
+        "image_usable": true,
+        "top3": [
+          {
+            "species": "Boa constrictor",
+            "p": 0.95
+          },
+          {
+            "species": "none_of_these",
+            "p": 0.03
+          },
+          {
+            "species": "Corallus hortulanus",
+            "p": 0.02
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T13:59:10.548Z"
+    }
+  },
+  {
+    "id": "latin_america-boa-constrictor-1-repeat",
+    "title": "Boa constrictor, same photo run twice",
+    "kind": "repeat",
+    "region": "latin_america",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605690714/medium.jpg",
+    "credit": "© @Jonas.Fonseca, CC BY-NC 4.0, via iNaturalist (GBIF 5938061600)",
+    "species_truth": "Boa constrictor",
+    "listed_truth": false,
+    "recorded": [
+      {
+        "parsed": {
+          "image_usable": true,
+          "top3": [
+            {
+              "species": "Boa constrictor",
+              "p": 0.95
+            },
+            {
+              "species": "none_of_these",
+              "p": 0.03
+            },
+            {
+              "species": "Corallus hortulanus",
+              "p": 0.02
+            }
+          ]
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "recordedAt": "2026-11-28T13:59:10.548Z"
+      },
+      {
+        "parsed": {
+          "image_usable": true,
+          "top3": [
+            {
+              "species": "Boa constrictor",
+              "p": 0.95
+            },
+            {
+              "species": "none_of_these",
+              "p": 0.03
+            },
+            {
+              "species": "Corallus hortulanus",
+              "p": 0.02
+            }
+          ]
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "recordedAt": "2026-11-28T13:59:15.542Z"
+      }
+    ]
+  },
+  {
+    "id": "latin_america-bothrops-atrox-2-demanding",
+    "title": "Bothrops atrox, hard photo",
+    "kind": "demanding",
+    "region": "latin_america",
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609624139/medium.jpg",
+    "credit": "© Wildlife Tours Peru, Christoph Meyer, CC BY-NC 4.0, via iNaturalist (GBIF 6130243872)",
+    "species_truth": "Bothrops atrox",
+    "listed_truth": true,
+    "recorded": {
+      "parsed": {
+        "image_usable": false,
+        "top3": [
+          {
+            "species": "none_of_these",
+            "p": 1
+          }
+        ]
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "recordedAt": "2026-11-28T14:24:48.688Z"
+    }
+  }
+]

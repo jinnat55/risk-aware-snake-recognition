@@ -7,11 +7,12 @@ import * as region from './ui/screens/region.js';
 import * as photo from './ui/screens/photo.js';
 import * as result from './ui/screens/result.js';
 import * as evaluation from './ui/screens/evaluation.js';
+import * as benchmark from './ui/screens/benchmark.js';
 import * as about from './ui/screens/about.js';
 
 const router = createRouter({
   container: document.getElementById('main'),
-  routes: { bitten, emergency, region, photo, result, evaluation, about },
+  routes: { bitten, emergency, region, photo, result, evaluation, benchmark, about },
   titles: {
     bitten: 'Start',
     emergency: 'Emergency first aid',
@@ -19,6 +20,7 @@ const router = createRouter({
     photo: 'Photo',
     result: 'Result',
     evaluation: 'Evaluation',
+    benchmark: 'Run benchmark',
     about: 'About',
   },
 });

@@ -1147,3 +1147,7 @@ details.panel > summary {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: var(--fs-xs);
 }
+.fill-steel { fill: var(--steel); background: var(--steel); }
+.fill-sky { fill: #6cb6ff; background: #6cb6ff; }
+.fill-amber { fill: var(--amber); background: var(--amber); }
+.chart rect { stroke: none; }

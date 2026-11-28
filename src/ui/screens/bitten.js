@@ -40,7 +40,7 @@ export function render(el, { go }) {
 
   const snake = mountSnake(el.querySelector('[data-snake-slot]'), {
     variant: 'hero',
-    label: 'A small green vine snake resting on a branch in a misty forest at golden hour. Decorative.',
+    label: 'A glossy green tree python resting calmly on a mossy branch in a sunlit rainforest. Decorative.',
   });
   return () => snake.dispose();
 }

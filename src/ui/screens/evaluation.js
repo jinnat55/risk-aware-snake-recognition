@@ -23,16 +23,7 @@ export function render(el) {
                 your own key on the <a href="#benchmark">Run benchmark</a> screen.</p></div>
             </section>`}
 
-        <section class="panel" aria-labelledby="prelim-title">
-          <div class="panel__title"><h2 id="prelim-title">Preliminary run</h2><span class="tag">Mixed models, flawed, shown for honesty</span></div>
-          <ul>
-            <li>With the regional checklist, the top answer was the right species for 37 of 56 photos (66%). Without it: 13 of 56 (23%).</li>
-            <li>Using the raw top answer, 2 of 30 venomous snakes would have been called “not listed”.</li>
-            <li>The cautious rules flagged all 30 of 30 venomous snakes, but also 12 of 26 (46%) not-listed snakes. That is the price of caution.</li>
-            <li>8 wrong checklist answers came with a confidence of 0.8 or more. Confidence alone is not enough.</li>
-          </ul>
-          <p class="firstaid__source">This earlier run mixed several model versions and is not comparable with the final table above.</p>
-        </section>
+        ${has ? plainWords(results.metrics.overall) : ''}
 
         <section class="panel" aria-labelledby="context-title">
           <h2 id="context-title">Context</h2>
@@ -41,4 +32,20 @@ export function render(el) {
         </section>
       </div>`
   );
+}
+
+const pct = (k, n) => `${k} of ${n} (${Math.round((100 * k) / n)}%)`;
+
+/** Plain-language reading of the overall numbers, computed from the bundled results (never hand-typed). */
+function plainWords(o) {
+  const c = o.species_top1.checklist, op = o.species_top1.open, vf = o.venomous_flagged, nf = o.not_listed_flagged;
+  return html`<section class="panel" aria-labelledby="plain-title">
+    <div class="panel__title"><h2 id="plain-title">In plain words</h2></div>
+    <ul>
+      <li>With the regional checklist, the top answer was the right species for ${pct(c.k, c.n)} photos. Without it: ${pct(op.k, op.n)}.</li>
+      <li>Using only the model's top answer, ${o.raw_top1_venomous_called_not_listed.k} of ${o.raw_top1_venomous_called_not_listed.n} venomous snakes would have been called “not listed”. With our rules, ${vf.n - vf.k} of ${vf.n} were.</li>
+      <li>The price of caution: ${o.abstain.k} of ${o.n_images} photos got “Cannot determine”, and ${nf.k} of ${nf.n} not-listed snakes were flagged.</li>
+      <li>${o.confident_wrong.checklist.k} of ${o.n_images} checklist answers were wrong while the model was 0.8 or more confident, so confidence alone is not enough.</li>
+    </ul>
+  </section>`;
 }

@@ -36,8 +36,8 @@ export function render(el) {
     html`
       <div class="screen screen--wide">
         <h1>Run the benchmark</h1>
-        <p class="screen__lead">Reproduce the evaluation yourself with your own Gemini key. It takes about 10 minutes and about 126 model calls.</p>
-        <div class="notice"><p>For each of the 30 test species (10 per region) it looks up up to 2 CC-licensed iNaturalist photos on GBIF
+        <p class="screen__lead">Reproduce the evaluation yourself with your own Gemini key. It takes about 10 minutes and about 120 model calls.</p>
+        <div class="notice"><p>For each of up to 30 test species (10 per region; species with no usable CC photo are skipped) it looks up up to 2 CC-licensed iNaturalist photos on GBIF
           (sorted by GBIF key, distinct observers), then asks the model twice per photo (open question and regional checklist) at temperature 0,
           one call at least ${THROTTLE_MS / 1000} s after the previous one, plus a repeat run on 6 photos. Your key stays in this tab's memory.
           Free-tier Gemini may use prompts. Nothing is sent to us. Progress (model answers and photo credits, never your key or the photos)

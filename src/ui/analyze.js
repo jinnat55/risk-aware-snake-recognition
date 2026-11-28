@@ -33,7 +33,7 @@ export async function runAnalysis() {
     const photo = { url: c.image_url, credit: c.credit };
     if (sim) {
       // Failure B on a recorded case: the recorded answer is NOT used. Retry turns the switch off and replays it.
-      store.set({ region: c.region, decision: simulatedDecision(c.region, s.simulate), meta: { replay: false, simulated: sim, model: 'gemini-3.8-flash', photo, caseInfo } });
+      store.set({ region: c.region, decision: simulatedDecision(c.region, s.simulate), meta: { replay: false, simulated: sim, model: 'gemini-3.1-flash-lite', photo, caseInfo } });
       return;
     }
     const { runs, agree } = replayCase(c, checklist);
@@ -42,7 +42,7 @@ export async function runAnalysis() {
       decision: runs[0].decision,
       meta: {
         replay: true,
-        model: 'gemini-3.8-flash',
+        model: 'gemini-3.1-flash-lite',
         modelVersion: runs[0].modelVersion,
         recordedAt: runs[0].recordedAt,
         runs,

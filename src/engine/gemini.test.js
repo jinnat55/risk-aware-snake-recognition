@@ -11,7 +11,7 @@ const base = { apiKey: 'k', prompt: 'p', imageBase64: 'AAAA', sleep: async () =>
 
 describe('gemini client', () => {
   it('has the pinned default model and both prompts', () => {
-    expect(DEFAULT_MODEL).toBe('gemini-3.8-flash');
+    expect(DEFAULT_MODEL).toBe('gemini-3.1-flash-lite');
     expect(OPEN_PROMPT).toContain('medically_important_venomous');
     const p = buildChecklistPrompt('South Asia', ['b b', 'a a']);
     expect(p).toContain('region: South Asia');
@@ -29,7 +29,7 @@ describe('gemini client', () => {
     const r = await callGemini({ ...base, fetchImpl: f });
     const [url, init] = f.mock.calls[0];
     expect(url).not.toContain('key=');
-    expect(url).toContain('gemini-3.8-flash:generateContent');
+    expect(url).toContain('gemini-3.1-flash-lite:generateContent');
     expect(init.headers['x-goog-api-key']).toBe('k');
     const body = JSON.parse(init.body);
     expect(body.generationConfig).toEqual({ temperature: 0, responseMimeType: 'application/json' });

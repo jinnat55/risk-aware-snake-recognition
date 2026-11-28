@@ -6,7 +6,7 @@
  * The model only PROPOSES. Safety outcomes come from decision.js.
  */
 
-export const DEFAULT_MODEL = 'gemini-3.8-flash';
+export const DEFAULT_MODEL = 'gemini-3.1-flash-lite';
 export const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 export const TIMEOUT_MS = 45000;
 export const MAX_RETRIES = 3;

@@ -103,7 +103,7 @@ describe('runner', () => {
     const sleeps = [];
     let t = 0;
     const runner = new BenchmarkRunner({
-      apiKey: 'k', model: 'gemini-3.8-flash', checklist, fetchImpl: gbifFetch, prepareImage: photo,
+      apiKey: 'k', model: 'gemini-3.1-flash-lite', checklist, fetchImpl: gbifFetch, prepareImage: photo,
       sleep: async (ms) => { sleeps.push(ms); t += ms; }, now: () => t,
       callModel: async ({ prompt }) => {
         calls.push(prompt);
@@ -114,7 +114,7 @@ describe('runner', () => {
     await runner.start();
     expect(runner.state.status).toBe('paused');
     const snap = runner.snapshot();
-    const r2 = new BenchmarkRunner({ apiKey: 'k', model: 'gemini-3.8-flash', checklist, fetchImpl: gbifFetch, prepareImage: photo, sleep: async (ms) => { t += ms; }, now: () => t,
+    const r2 = new BenchmarkRunner({ apiKey: 'k', model: 'gemini-3.1-flash-lite', checklist, fetchImpl: gbifFetch, prepareImage: photo, sleep: async (ms) => { t += ms; }, now: () => t,
       callModel: async () => ({ parsed: { image_usable: true, top3: [{ species: 'Naja naja', p: 0.9 }] }, error: null, modelVersion: 'v1', attempts: 1 }) });
     r2.load(snap);
     await r2.resume();

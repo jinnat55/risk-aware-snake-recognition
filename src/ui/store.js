@@ -9,7 +9,7 @@ const state = {
   photo: null, // { file: File, url: string } live mode only
   decision: null, // output of decide()
   meta: null, // { model, modelVersion, latencyMs, recordedAt, replay: boolean }
-  model: 'gemini-3.8-flash', // live mode model id (shown in the UI)
+  model: 'gemini-3.1-flash-lite', // live mode model id (shown in the UI)
   caseId: null, // selected demo case
   lastRun: null, // { type: 'demo'|'live' } so Retry can re-run
   simulate: { timeout: false, malformed: false, rate_limit: false }, // visible failure toggles (labelled)

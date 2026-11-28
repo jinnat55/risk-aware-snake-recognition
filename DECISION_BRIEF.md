@@ -32,7 +32,7 @@ No state ever shows the words safe/harmless. Static first aid and the disclaimer
 Unit tests must cover every trigger (tests are part of the human-checked development evidence).
 
 ## 6. Evaluation (shown in app + README)
-- Data: 56 CC-licensed iNaturalist research-grade images via GBIF, 20 species, 3 regions (South Asia, Sub-Saharan Africa, Latin America), 2 images/species. Attribution list in repo (data/image_credits).
+- Data: 56 CC-licensed iNaturalist research-grade images via GBIF, 30 species, 3 regions (South Asia, Sub-Saharan Africa, Latin America), 2 images/species. Attribution list in repo (data/image_credits).
 - Pinned model for the final table: gemini-3.8-flash (temperature 0), same images, both conditions (open question vs regional checklist), plus repeat-consistency runs. Log modelVersion from API responses.
 - Preliminary run (mixed models, disclosed as flawed): checklist species top-1 37/56 (66%); open 13/56 (23%); venomous called not-listed 2/30 at raw top-1; conservative rule flagged 30/30 venomous but also 12/26 (46%) not-listed; 8 wrong checklist answers had p >= 0.8.
 - Final table columns: species top-1, genus, abstention rate, venomous flagged (n/30), not-listed flagged (n/26), confident-wrong (p>=0.8), repeat agreement. Per-region rows.
